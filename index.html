@@ -378,6 +378,19 @@ const supabaseClient = window.supabase.createClient(
 );
 
 console.log("CPM GLOBAL Supabase bağlantısı hazır!");
-</script>
+async function testSupabase() {
+  const { data, error } = await supabaseClient
+    .from("profiles")
+    .select("id")
+    .limit(1);
+
+  if (error) {
+    console.error("Bağlantı hatası:", error.message);
+  } else {
+    console.log("CPM GLOBAL VERİTABANI BAĞLANDI!");
+  }
+}
+
+testSupabase();</script>
 </body>
 </html>
