@@ -1,601 +1,2377 @@
-
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a0509">
 <title>CPM GLOBAL</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#08090c;--panel:#111319;--panel2:#191c24;--red:#ed263b;--text:#f5f5f7;--muted:#9296a3;--line:#292d38}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer;border:0}
-.hidden{display:none!important}
-.auth-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px}
-.auth-card{width:100%;max-width:420px;text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:34px 24px;box-shadow:0 20px 70px #0008}
-.logo{font-size:34px;font-weight:900;letter-spacing:2px}
-.logo span{color:var(--red)}
-.tagline{color:var(--muted);font-size:11px;letter-spacing:3px;margin:9px 0 34px}
-.auth-card h2{margin:0 0 10px}
-.auth-card p{color:var(--muted);font-size:14px;line-height:1.5}
-.btn{padding:14px 18px;border-radius:11px;background:var(--red);color:white;font-weight:800;width:100%;margin-top:12px}
-.btn.secondary{background:var(--panel2);border:1px solid var(--line)}
-.btn.small{width:auto;padding:10px 14px;margin:4px}
-.field{width:100%;padding:14px;background:#090b10;color:white;border:1px solid var(--line);border-radius:10px;margin:7px 0;outline:none}
-.field:focus{border-color:var(--red)}
-.back{background:none;color:var(--muted);margin-bottom:20px}
-.message{font-size:13px;color:#ff7b88;min-height:20px;margin-top:10px}
-header{position:sticky;top:0;z-index:5;background:#090a0eee;border-bottom:1px solid var(--line);padding:14px 18px;display:flex;align-items:center;justify-content:space-between}
-header .logo{font-size:23px}
-.userbar{font-size:12px;color:var(--muted)}
-nav{display:flex;gap:7px;overflow-x:auto;padding:12px;background:#0c0e13;border-bottom:1px solid var(--line)}
-nav button{white-space:nowrap;background:var(--panel2);color:#ddd;padding:10px 13px;border-radius:9px;font-size:12px}
-nav button.active{background:var(--red);color:white}
-main{max-width:1100px;margin:auto;padding:18px}
-.view{display:none}
-.view.active{display:block}
-.hero{background:linear-gradient(120deg,#271016,#111319 65%);border:1px solid #57202a;border-radius:18px;padding:28px;margin-bottom:18px}
-.hero h1{font-size:clamp(28px,6vw,48px);margin:0 0 10px}
-.hero p{color:#c5c5cc}
-.card{background:var(--panel);border:1px solid var(--line);padding:18px;border-radius:15px;margin:12px 0}
-.card h3{margin-top:0}
-.muted{color:var(--muted);font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.row .field{flex:1;min-width:130px}
-.item{background:var(--panel2);border:1px solid var(--line);padding:13px;border-radius:11px;margin:8px 0;overflow-wrap:anywhere}
-.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(75px,1fr));gap:8px}
-.swatch{border-radius:9px;overflow:hidden;background:var(--panel2);font-size:11px;text-align:center}
-.swatch-color{height:48px}
-.swatch button{width:100%;background:none;color:white;padding:7px;font-size:11px}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:30px}
+/* ===================== TEMEL ===================== */
+:root {
+  --bg: #0a0509;
+  --line: #ffffff1c;
+  --gold: #c9a45c;
+  --gold2: #e8d57a;
+  --muted: #9298a3;
+  --white: #f4f4f2;
+  --red: #e26d6d;
+  --glass: linear-gradient(150deg, #2a2429e8, #141015ee);
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--white);
+  font-family: Inter, Arial, sans-serif;
+}
+body.locked {
+  overflow: hidden;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+  color: inherit;
+}
+button:disabled {
+  opacity: .5;
+  cursor: wait;
+}
+:focus-visible {
+  outline: 2px solid var(--gold2);
+  outline-offset: 2px;
+}
+.hidden {
+  display: none !important;
+}
+.wrap {
+  width: min(1180px, calc(100% - 28px));
+  margin: auto;
+}
+.gold {
+  color: var(--gold2);
+}
+.muted {
+  color: var(--muted);
+}
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+.brand {
+  font-weight: 900;
+  letter-spacing: 4px;
+  font-size: 18px;
+}
+.brand span {
+  color: var(--gold);
+}
+
+/* ===================== ARKA PLAN ===================== */
+.site-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  opacity: .55;
+  pointer-events: none;
+}
+
+/* ===================== ÜST ÇUBUK ===================== */
+.topbar {
+  height: 68px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid var(--line);
+  background: #0a0509d9;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.topinner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.top-user {
+  font-size: 12px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ===================== BUTONLAR ===================== */
+.btn {
+  border: 1px solid var(--line);
+  background: #ffffff0a;
+  color: var(--white);
+  padding: 11px 16px;
+  border-radius: 10px;
+  font-weight: 700;
+  transition: .2s;
+}
+.btn:hover {
+  border-color: var(--gold2);
+  transform: translateY(-1px);
+}
+.btn.primary {
+  background: var(--gold2);
+  border-color: var(--gold2);
+  color: #15120c;
+  box-shadow: 0 8px 30px #e8d57a33;
+}
+.btn.ghost {
+  background: transparent;
+}
+.btn.small {
+  padding: 7px 11px;
+  font-size: 12px;
+}
+.btn.danger {
+  color: var(--red);
+}
+.btn.block {
+  width: 100%;
+}
+
+/* ===================== TANITIM SAYFASI ===================== */
+.hero {
+  padding: 70px 0 45px;
+  text-align: center;
+}
+.hero h1 {
+  font-size: clamp(38px, 8vw, 72px);
+  letter-spacing: 3px;
+  margin: 14px 0;
+}
+.hero p {
+  max-width: 620px;
+  margin: auto;
+  color: #b4b8c0;
+  line-height: 1.7;
+}
+.hero-actions {
+  margin-top: 26px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.footer {
+  border-top: 1px solid var(--line);
+  padding: 24px 0;
+  color: #777e89;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* ===================== MENÜ ===================== */
+.appnav {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  scrollbar-width: none;
+}
+.navbtn {
+  white-space: nowrap;
+  background: transparent;
+  border: 1px solid transparent;
+  color: #aeb2ba;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+.navbtn:hover {
+  color: var(--gold2);
+}
+.navbtn.active {
+  background: var(--gold2);
+  color: #15120c;
+  font-weight: 800;
+}
+.content {
+  padding: 26px 0 70px;
+  min-height: 70vh;
+  animation: rise .35s ease-out;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(5px);
+  }
+}
+.page-title {
+  margin: 0 0 6px;
+  font-size: 28px;
+}
+.page-title span {
+  color: var(--gold2);
+}
+.page-sub {
+  margin: 0 0 22px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ===================== CAM KARTLAR ===================== */
+.card,
+.item,
+.stat {
+  --cut: 26px;
+  position: relative;
+  isolation: isolate;
+  background: #ffffff24;
+  clip-path: polygon(var(--cut) 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 8px 100%, 0 calc(100% - 8px), 0 var(--cut));
+}
+.card::before,
+.item::before,
+.stat::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  background: var(--glass);
+  clip-path: inherit;
+}
+.card {
+  padding: 24px 20px;
+  margin-bottom: 16px;
+}
+.card h3 {
+  margin: 0 0 12px;
+}
+.card p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.stat {
+  --cut: 18px;
+  padding: 18px 10px;
+  text-align: center;
+}
+.stat b {
+  display: block;
+  font-size: 28px;
+  color: var(--gold2);
+}
+.stat span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ===================== FORMLAR ===================== */
+.field {
+  margin: 13px 0;
+}
+.field label {
+  display: block;
+  font-size: 12px;
+  color: #b9bdc5;
+  margin-bottom: 7px;
+}
+.field input,
+.field textarea,
+.field select,
+.searchbox {
+  width: 100%;
+  background: #ffffff0a;
+  border: 1px solid var(--line);
+  color: var(--white);
+  padding: 13px 14px;
+  border-radius: 10px;
+  outline: none;
+  font-size: 16px;
+  transition: .2s;
+}
+.field input:focus,
+.field textarea:focus,
+.field select:focus,
+.searchbox:focus {
+  border-color: var(--gold2);
+  box-shadow: 0 0 0 3px #e8d57a22;
+}
+.field textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+.field-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--muted);
+  margin: 12px 0;
+}
+.field-row a,
+.switch button {
+  color: var(--gold2);
+  background: none;
+  border: 0;
+  padding: 0;
+  text-decoration: none;
+}
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.toolbar .searchbox {
+  flex: 1;
+  width: auto;
+  min-width: 170px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.counter {
+  font-size: 11px;
+  color: var(--muted);
+  text-align: right;
+}
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.tab {
+  flex: 1;
+  background: #ffffff0a;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 13px;
+}
+.tab.active {
+  border-color: var(--gold2);
+  color: var(--gold2);
+}
+
+/* ===================== LİSTELER ===================== */
+.list {
+  display: grid;
+  gap: 12px;
+}
+.item {
+  --cut: 18px;
+  padding: 18px 16px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.item-body {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.item h3 {
+  font-size: 15px;
+  margin: 0 0 6px;
+}
+.item p {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 4px 0 0;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+.thumb {
+  width: 110px;
+  height: 82px;
+  object-fit: cover;
+  border-radius: 10px;
+  flex: none;
+}
+.tag {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--gold2);
+  border: 1px solid #e8d57a55;
+  padding: 4px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: -1px;
+  border: 1px solid #ffffff55;
+}
+.empty {
+  padding: 30px;
+  text-align: center;
+  border: 1px dashed #ffffff2a;
+  border-radius: 14px;
+  color: var(--muted);
+}
+.avatar {
+  width: 52px;
+  height: 52px;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #5a4820, #1b171d);
+  border: 1px solid var(--gold2);
+  color: var(--gold2);
+  font-weight: 800;
+  font-size: 20px;
+}
+.avatar.big {
+  width: 86px;
+  height: 86px;
+  font-size: 32px;
+}
+.profile-head {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+/* ===================== RENKLER ===================== */
+.picker {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 16px;
+  align-items: center;
+}
+.picker input[type="color"] {
+  width: 90px;
+  height: 90px;
+  border: 0;
+  background: none;
+  padding: 0;
+}
+.color-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+  gap: 10px;
+}
+.swatch {
+  border: 1px solid var(--line);
+  border-radius: 14px 4px;
+  overflow: hidden;
+  background: #17131a;
+}
+.swatch-color {
+  height: 66px;
+}
+.swatch-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  padding: 8px;
+  font-size: 12px;
+}
+.swatch-info button {
+  border: 0;
+  background: none;
+  color: var(--gold2);
+  padding: 3px;
+}
+
+/* ===================== MESAJLAR ===================== */
+.thread {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 50vh;
+  overflow-y: auto;
+  padding: 4px;
+}
+.bubble {
+  max-width: 80%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #ffffff12;
+  font-size: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  align-self: flex-start;
+}
+.bubble.mine {
+  align-self: flex-end;
+  background: var(--gold2);
+  color: #15120c;
+}
+.bubble small {
+  display: block;
+  opacity: .6;
+  font-size: 10px;
+  margin-top: 4px;
+}
+
+/* ===================== PENCERE VE BİLDİRİM ===================== */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  overflow-y: auto;
+  padding: 20px 14px;
+  background: #050306d9;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.modal > .card {
+  width: min(520px, 100%);
+  margin: auto;
+  animation: rise .3s ease-out;
+}
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 28px);
+  z-index: 100;
+  background: #221d24;
+  border: 1px solid var(--gold2);
+  padding: 12px 18px;
+  border-radius: 10px;
+  box-shadow: 0 10px 35px #0008;
+}
+
+/* ===================== GİRİŞ EKRANI ===================== */
+.auth-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--bg);
+  padding: 28px 14px;
+}
+.auth-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.auth-bg g {
+  animation: drift 14s ease-in-out infinite alternate;
+}
+.auth-bg g + g {
+  animation-duration: 19s;
+  animation-direction: alternate-reverse;
+}
+@keyframes drift {
+  from {
+    transform: translate(-25px, -10px);
+  }
+  to {
+    transform: translate(25px, 14px);
+  }
+}
+.stage {
+  --cut: 72px;
+  --shard: 56px;
+  position: relative;
+  width: min(440px, 100%);
+  margin: auto;
+  flex: none;
+}
+.auth-card {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  background: #ffffff26;
+  padding: 52px 28px 30px;
+  clip-path: polygon(var(--cut) 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 14px 100%, 0 calc(100% - 14px), 0 var(--cut));
+}
+.auth-card::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  background: var(--glass);
+  clip-path: inherit;
+}
+.auth-inner {
+  transition: opacity .28s, filter .28s, transform .28s;
+}
+.switching .auth-inner {
+  opacity: 0;
+  filter: blur(8px);
+  transform: scale(.96);
+  pointer-events: none;
+}
+.shard {
+  position: absolute;
+  width: var(--shard);
+  height: var(--shard);
+  z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 12px #0009);
+  transition: left .6s cubic-bezier(.7, 0, .2, 1), top .6s cubic-bezier(.7, 0, .2, 1);
+}
+.shard.a {
+  left: 0;
+  top: 0;
+}
+.shard.b {
+  left: calc(100% - var(--shard));
+  top: calc(100% - var(--shard));
+}
+.switching .shard.a {
+  left: calc(50% - var(--shard) * .62);
+  top: calc(50% - var(--shard) * .62);
+}
+.switching .shard.b {
+  left: calc(50% - var(--shard) * .38);
+  top: calc(50% - var(--shard) * .38);
+}
+.burst {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 26px;
+  height: 26px;
+  margin: -13px;
+  border-radius: 50%;
+  background: #fff3b0;
+  box-shadow: 0 0 30px 14px #e8d57aaa, 0 0 90px 40px #e8d57a55;
+  opacity: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.flash .burst {
+  animation: burst .55s ease-out;
+}
+@keyframes burst {
+  0% {
+    opacity: 0;
+    transform: scale(.2);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(3.4);
+  }
+}
+.auth-head {
+  margin-bottom: 18px;
+}
+.auth-head .brand {
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+.auth-head h2 {
+  font-size: 28px;
+  margin: 0 0 6px;
+}
+.auth-head h2 span {
+  color: var(--gold2);
+}
+.auth-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.input-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff0a;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0 12px;
+  transition: .2s;
+}
+.input-box:focus-within {
+  border-color: var(--gold2);
+  box-shadow: 0 0 0 3px #e8d57a22;
+}
+.input-box svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.field .input-box input {
+  border: 0;
+  background: none;
+  box-shadow: none;
+  padding: 13px 0;
+  min-width: 0;
+}
+.eye {
+  background: none;
+  border: 0;
+  padding: 6px 0;
+  display: flex;
+}
+.pass-row {
+  display: grid;
+  gap: 0 10px;
+}
+.signup .pass-row {
+  grid-template-columns: 1fr 1fr;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.check input {
+  accent-color: var(--gold2);
+}
+.auth-submit {
+  width: 100%;
+  padding: 14px;
+  margin-top: 8px;
+}
+.auth-error {
+  color: #ff9c9c;
+  font-size: 12px;
+  min-height: 18px;
+  margin-top: 8px;
+}
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #777e89;
+  font-size: 11px;
+  margin: 6px 0 12px;
+}
+.divider::before,
+.divider::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: var(--line);
+}
+.social {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.switch {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 20px;
+}
+.about-link {
+  display: block;
+  margin: 16px auto 0;
+  background: none;
+  border: 0;
+  color: #777e89;
+  font-size: 12px;
+  text-decoration: underline;
+}
+
+/* ===================== MOBİL ===================== */
+@media (max-width: 760px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .item {
+    flex-wrap: wrap;
+  }
+  .thumb {
+    width: 100%;
+    height: 170px;
+  }
+  .brand {
+    font-size: 15px;
+  }
+}
+@media (max-width: 420px) {
+  .stage {
+    --cut: 62px;
+    --shard: 48px;
+  }
+  .auth-card {
+    padding: 48px 20px 26px;
+  }
+  .signup .pass-row {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Dil düğmesi */
+.lang-row {
+  display: flex;
+  justify-content: flex-end;
+  margin: -24px 0 4px;
+}
 </style>
 </head>
 <body>
+<div class="site-bg" id="siteBg" aria-hidden="true"></div>
 
-<section id="authHome" class="auth-screen">
- <div class="auth-card">
-  <div class="logo">CPM <span>GLOBAL</span></div>
-  <div class="tagline">REAL CARS. GLOBAL COMMUNITY.</div>
-  <h2>Dünya çapındaki CPM topluluğuna katıl.</h2>
-  <p>Oyuncuları keşfet, araçlarını paylaş, klanını kur.</p>
-  <button class="btn" onclick="openAuth('login')">GİRİŞ YAP</button>
-  <button class="btn secondary" onclick="openAuth('signup')">KAYDOL</button>
-  <div id="homeMessage" class="message"></div>
- </div>
-</section>
-
-<section id="authPage" class="auth-screen hidden">
- <div class="auth-card">
-  <button class="back" onclick="showAuthHome()">← Geri dön</button>
-  <div class="logo">CPM <span>GLOBAL</span></div>
-  <h2 id="authTitle">Giriş yap</h2>
-  <p id="authDescription">Hesabına giriş yap.</p>
-  <div id="usernameField" class="hidden">
-   <input id="signupUsername" class="field" placeholder="Kullanıcı adı" maxlength="20" autocomplete="username">
-  </div>
-  <input id="email" class="field" type="email" placeholder="E-posta adresi" autocomplete="email">
-  <input id="password" class="field" type="password" placeholder="Şifre" autocomplete="current-password">
-  <button id="authSubmit" class="btn" onclick="submitAuth()">Giriş yap</button>
-  <div id="authMessage" class="message"></div>
- </div>
-</section>
-
-<div id="app" class="hidden">
-<header>
- <div>
-  <div class="logo">CPM <span>GLOBAL</span></div>
-  <div class="muted">REAL CARS. GLOBAL COMMUNITY.</div>
- </div>
- <div class="userbar">
-  <span id="topUsername"></span>
-  <button class="btn small secondary" onclick="logout()">Çıkış</button>
- </div>
-</header>
-
-<nav id="navigation">
- <button class="active" data-page="home" onclick="go('home',this)">⌂ Ana sayfa</button>
- <button data-page="players" onclick="go('players',this)">◉ Oyuncular</button>
- <button data-page="colors" onclick="go('colors',this)">◈ Renkler</button>
- <button data-page="garage" onclick="go('garage',this)">▣ Garaj</button>
- <button data-page="clans" onclick="go('clans',this)">♜ Klanlar</button>
- <button data-page="events" onclick="go('events',this)">◷ Etkinlikler</button>
- <button data-page="messages" onclick="go('messages',this)">✉ Mesajlar</button>
- <button data-page="profile" onclick="go('profile',this)">◎ Profil</button>
-</nav>
-
-<main>
-<section id="page-home" class="view active">
- <div class="hero">
-  <h1>Park et. Boya. Sergile.</h1>
-  <p>CPM oyuncuları için küresel topluluk platformu.</p>
-  <button class="btn small" onclick="go('players')">Oyuncuları keşfet</button>
- </div>
- <div class="grid">
-  <div class="card"><h3>🌍 Oyuncu keşfet</h3><p class="muted">Dünyanın dört bir yanından oyuncuları bul.</p></div>
-  <div class="card"><h3>🎨 Renk stüdyosu</h3><p class="muted">300 renk tonunu keşfet ve HEX kodlarını kopyala.</p></div>
-  <div class="card"><h3>🚘 Garaj</h3><p class="muted">Araçlarını toplulukla paylaş.</p></div>
-  <div class="card"><h3>🏁 Klanlar</h3><p class="muted">Klan oluştur ve oyuncularla tanış.</p></div>
- </div>
- <div class="card"><h3>Topluluk akışı</h3><div id="feedList" class="muted">Yükleniyor...</div></div>
-</section>
-
-<section id="page-players" class="view">
- <h2>Oyuncuları keşfet</h2>
- <div class="row">
-  <input id="playerSearch" class="field" placeholder="Kullanıcı adı ara...">
-  <button class="btn small" onclick="searchPlayers()">Ara</button>
- </div>
- <div id="playerResults"></div>
-</section>
-
-<section id="page-colors" class="view">
- <h2>Renk stüdyosu</h2>
- <p class="muted">300 renk tonu. HEX kodunu kopyalamak için renge dokun.</p>
- <input id="colorSearch" class="field" placeholder="HEX kodu ara..." oninput="filterColors()">
- <div id="colorGrid" class="swatches"></div>
-</section>
-
-<section id="page-garage" class="view">
- <h2>Garaj ve araç pazarı</h2>
- <div class="card">
-  <h3>Araç ekle</h3>
-  <input id="carName" class="field" placeholder="Araç adı / modeli">
-  <input id="carColor" class="field" placeholder="Araç rengi veya HEX">
-  <textarea id="carDescription" class="field" placeholder="Araç açıklaması"></textarea>
-  <button class="btn" onclick="addVehicle()">Aracımı paylaş</button>
- </div>
- <div id="vehicleList"></div>
-</section>
-
-<section id="page-clans" class="view">
- <h2>Klanlar</h2>
- <div class="card">
-  <h3>Klan oluştur</h3>
-  <input id="clanName" class="field" placeholder="Klan adı">
-  <textarea id="clanDescription" class="field" placeholder="Klan açıklaması"></textarea>
-  <button class="btn" onclick="addClan()">Klan oluştur</button>
- </div>
- <div id="clanList"></div>
-</section>
-
-<section id="page-events" class="view">
- <h2>Etkinlikler</h2>
- <div class="card">
-  <h3>Etkinlik oluştur</h3>
-  <input id="eventName" class="field" placeholder="Etkinlik adı">
-  <input id="eventDate" class="field" type="datetime-local">
-  <textarea id="eventDescription" class="field" placeholder="Etkinlik açıklaması"></textarea>
-  <button class="btn" onclick="addEvent()">Etkinlik yayınla</button>
- </div>
- <div id="eventList"></div>
-</section>
-
-<section id="page-messages" class="view">
- <h2>Mesajlar</h2>
- <div class="card">
-  <p class="muted">Mesaj göndermek için alıcının kullanıcı adını yaz.</p>
-  <input id="messageTo" class="field" placeholder="Alıcı kullanıcı adı">
-  <textarea id="messageText" class="field" placeholder="Mesajın..."></textarea>
-  <button class="btn" onclick="sendMessage()">Mesaj gönder</button>
- </div>
- <div id="messageList"></div>
-</section>
-
-<section id="page-profile" class="view">
- <h2>Profil ve üyelik</h2>
- <div class="card">
-  <h3 id="profileHeading">Profilim</h3>
-  <label class="muted">Kullanıcı adı</label>
-  <input id="profileUsername" class="field" maxlength="20">
-  <label class="muted">Görünen ad</label>
-  <input id="profileDisplayName" class="field">
-  <label class="muted">Ülke</label>
-  <input id="profileCountry" class="field" placeholder="Türkiye">
-  <label class="muted">Hakkında</label>
-  <textarea id="profileBio" class="field" placeholder="Kendinden bahset..."></textarea>
-  <button class="btn" onclick="saveProfile()">Profili kaydet</button>
- </div>
-</section>
-<div id="toast" class="message"></div>
-</main>
-<footer>CPM GLOBAL • Bağımsız topluluk projesidir; oyunun resmi sitesi değildir.</footer>
+<!-- TANITIM SAYFASI -->
+<div id="publicSite">
+  <header class="topbar">
+    <div class="wrap topinner">
+      <div class="brand">CPM <span>GLOBAL</span></div>
+      <div class="top-actions">
+        <button class="btn ghost small lang-btn" data-act="lang">TR</button>
+        <button class="btn ghost small" onclick="setAuth('login')" data-i18n="Sign In">Sign In</button>
+        <button class="btn primary small" onclick="setAuth('signup')" data-i18n="Sign Up">Sign Up</button>
+      </div>
+    </div>
+  </header>
+  <section class="hero wrap">
+    <div class="eyebrow">THE GLOBAL CAR COMMUNITY</div>
+    <h1>CPM <span class="gold">GLOBAL</span></h1>
+    <p data-i18n="An international community platform for Car Parking Multiplayer players. Show off your garage, discover players and join in.">An international community platform for Car Parking Multiplayer players. Show off your garage, discover players and join in.</p>
+    <div class="hero-actions">
+      <button class="btn primary" onclick="setAuth('signup')" data-i18n="Join the Community">Join the Community</button>
+      <button class="btn" onclick="setAuth('login')" data-i18n="Sign In to Your Account">Sign In to Your Account</button>
+    </div>
+  </section>
+  <section class="wrap">
+    <div class="grid">
+      <div class="card">
+        <h3 data-i18n="Player Network">Player Network</h3>
+        <p data-i18n="Discover players by username and view their profiles.">Discover players by username and view their profiles.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="Garage and Cars">Garage and Cars</h3>
+        <p data-i18n="Share your cars, designs and color combos with the community.">Share your cars, designs and color combos with the community.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="Clans and Events">Clans and Events</h3>
+        <p data-i18n="Promote your clan, create events and talk to players.">Promote your clan, create events and talk to players.</p>
+      </div>
+    </div>
+  </section>
+  <footer class="footer">CPM GLOBAL · COMMUNITY PLATFORM</footer>
 </div>
 
+<!-- GİRİŞ EKRANI -->
+<div id="authOverlay" class="auth-overlay hidden">
+<svg class="auth-bg" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+<linearGradient id="au" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#000" stop-opacity="0"/>
+<stop offset=".45" stop-color="#d9b45a"/>
+<stop offset=".7" stop-color="#000" stop-opacity=".2"/>
+<stop offset="1" stop-color="#d9b45a" stop-opacity=".7"/></linearGradient>
+<linearGradient id="ag" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#000" stop-opacity="0"/>
+<stop offset=".45" stop-color="#b9bcc6"/>
+<stop offset=".7" stop-color="#000" stop-opacity=".2"/>
+<stop offset="1" stop-color="#b9bcc6" stop-opacity=".7"/></linearGradient>
+<linearGradient id="ak" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#000" stop-opacity="0"/>
+<stop offset=".45" stop-color="#3b3640"/>
+<stop offset=".7" stop-color="#000" stop-opacity=".2"/>
+<stop offset="1" stop-color="#3b3640" stop-opacity=".7"/></linearGradient></defs>
+<g>
+<path d="M-200 -420 C 180 -380, 420 0, 1000 100" stroke="url(#ak)" stroke-width="120" opacity="0.8" fill="none"/>
+<path d="M-200 -210 C 180 -170, 420 210, 1000 310" stroke="url(#au)" stroke-width="26" opacity="0.85" fill="none"/>
+<path d="M-200 0 C 180 40, 420 420, 1000 520" stroke="url(#ag)" stroke-width="10" opacity="0.5" fill="none"/>
+<path d="M-200 210 C 180 250, 420 630, 1000 730" stroke="url(#ak)" stroke-width="120" opacity="0.8" fill="none"/>
+<path d="M-200 420 C 180 460, 420 840, 1000 940" stroke="url(#au)" stroke-width="26" opacity="0.85" fill="none"/>
+<path d="M-200 630 C 180 670, 420 1050, 1000 1150" stroke="url(#ag)" stroke-width="10" opacity="0.5" fill="none"/>
+<path d="M-200 840 C 180 880, 420 1260, 1000 1360" stroke="url(#ak)" stroke-width="120" opacity="0.8" fill="none"/>
+</g>
+<g>
+<path d="M-200 -330 C 180 -290, 420 90, 1000 190" stroke="url(#au)" stroke-width="3" opacity="0.9" fill="none"/>
+<path d="M-200 -160 C 180 -120, 420 260, 1000 360" stroke="url(#ak)" stroke-width="60" opacity="0.7" fill="none"/>
+<path d="M-200 10 C 180 50, 420 430, 1000 530" stroke="url(#ag)" stroke-width="22" opacity="0.3" fill="none"/>
+<path d="M-200 180 C 180 220, 420 600, 1000 700" stroke="url(#au)" stroke-width="3" opacity="0.9" fill="none"/>
+<path d="M-200 350 C 180 390, 420 770, 1000 870" stroke="url(#ak)" stroke-width="60" opacity="0.7" fill="none"/>
+<path d="M-200 520 C 180 560, 420 940, 1000 1040" stroke="url(#ag)" stroke-width="22" opacity="0.3" fill="none"/>
+<path d="M-200 690 C 180 730, 420 1110, 1000 1210" stroke="url(#au)" stroke-width="3" opacity="0.9" fill="none"/>
+<path d="M-200 860 C 180 900, 420 1280, 1000 1380" stroke="url(#ak)" stroke-width="60" opacity="0.7" fill="none"/>
+<path d="M-200 1030 C 180 1070, 420 1450, 1000 1550" stroke="url(#ag)" stroke-width="22" opacity="0.3" fill="none"/>
+</g></svg>
+<div class="stage" id="stage">
+<svg class="shard a" viewBox="0 0 60 60" aria-hidden="true"><path d="M10 1H47Q55 1 49 7L7 49Q1 55 1 47V10Q1 1 10 1Z" fill="#ffffff1f" stroke="#ffffff80" stroke-width="1.2"/></svg>
+<svg class="shard b" viewBox="0 0 60 60" aria-hidden="true"><path d="M50 59H13Q5 59 11 53L53 11Q59 5 59 13V50Q59 59 50 59Z" fill="#ffffff1f" stroke="#ffffff80" stroke-width="1.2"/></svg>
+<div class="burst"></div>
+<div class="auth-card">
+<div class="auth-inner"><div class="lang-row"><button type="button" class="btn small lang-btn" data-act="lang">TR</button></div>
+<div class="auth-head">
+<div class="brand">CPM <span>GLOBAL</span></div>
+<h2 id="authTitle">Welcome <span>Back</span></h2>
+<p id="authSubtitle">Pick up where you left off.</p></div>
+<form id="authForm">
+<div id="nameField" class="field hidden">
+<label><span data-i18n="Display Name">Display Name</span></label>
+<div class="input-box"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>
+<input id="displayName" autocomplete="name" placeholder="Your full name" data-ph="Your full name"></div></div>
+<div id="usernameField" class="field hidden">
+<label><span data-i18n="Username">Username</span></label>
+<div class="input-box"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 006 0v-1a10 10 0 10-4 8"/></svg>
+<input id="username" autocomplete="username" autocapitalize="none" placeholder="username" data-ph="username"></div></div>
+<div class="field">
+<label><span data-i18n="Email">Email</span></label>
+<div class="input-box"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+<input id="email" type="email" autocomplete="email" required placeholder="name@mail.com" data-ph="name@mail.com"></div></div>
+<div class="pass-row">
+<div class="field">
+<label><span data-i18n="Password">Password</span></label>
+<div class="input-box"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+<input id="password" type="password" autocomplete="current-password" required minlength="6" placeholder="At least 6 characters" data-ph="At least 6 characters">
+<button type="button" class="eye" aria-label="Show password" onclick="togglePw('password',this)"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+<div id="confirmField" class="field hidden">
+<label><span data-i18n="Confirm Password">Confirm Password</span></label>
+<div class="input-box"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+<input id="confirmPassword" type="password" autocomplete="new-password" minlength="6" placeholder="Repeat it" data-ph="Repeat it">
+<button type="button" class="eye" aria-label="Show password" onclick="togglePw('confirmPassword',this)"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+</div>
+<div class="field-row" id="loginRow">
+<label class="check">
+<input id="remember" type="checkbox" checked> <span data-i18n="Remember me">Remember me</span></label><a href="#" id="forgotLink" onclick="forgotPassword(event)"><span data-i18n="Forgot password?">Forgot password?</span></a></div>
+<div class="field-row hidden" id="termsRow">
+<label class="check">
+<input id="terms" type="checkbox"> <span><span data-i18n="I accept the">I accept the</span> <a href="#" onclick="showRules(event)" data-i18n="community rules">community rules</a> <span data-i18n="terms-suffix"></span></span></label></div>
+<button class="btn primary auth-submit" id="authSubmit" type="submit">Sign In →</button>
+<div id="authError" class="auth-error" role="alert"></div></form>
+<div class="divider" data-i18n="OR">OR</div>
+<div class="social">
+<button type="button" class="btn" onclick="socialLogin('google')" data-i18n="With Google">With Google</button>
+<button type="button" class="btn" onclick="socialLogin('apple')" data-i18n="With Apple">With Apple</button></div>
+<div class="switch"><span id="switchText">Don't have an account?</span> 
+<button type="button" id="switchButton" onclick="toggleAuth()">Sign Up</button></div>
+<button type="button" class="about-link" onclick="closeAuth()" data-i18n="About the site">About the site</button>
+</div></div></div></div>
+
+<!-- UYGULAMA -->
+<div id="application" class="hidden">
+  <header class="topbar">
+    <div class="wrap topinner">
+      <div class="brand">CPM <span>GLOBAL</span></div>
+      <div class="top-actions">
+        <span id="topUsername" class="top-user"></span>
+        <button class="btn ghost small lang-btn" data-act="lang">TR</button>
+        <button class="btn ghost small" data-act="logout" data-i18n="Exit">Exit</button>
+      </div>
+    </div>
+  </header>
+  <div class="wrap">
+    <nav class="appnav" id="appNav">
+      <button class="navbtn" data-page="home" data-i18n="Overview">Overview</button>
+      <button class="navbtn" data-page="players" data-i18n="Players menu">Players</button>
+      <button class="navbtn" data-page="colors" data-i18n="Colors">Colors</button>
+      <button class="navbtn" data-page="garage" data-i18n="Garage menu">Garage</button>
+      <button class="navbtn" data-page="clans" data-i18n="Clans menu">Clans</button>
+      <button class="navbtn" data-page="events" data-i18n="Events menu">Events</button>
+      <button class="navbtn" data-page="messages" data-i18n="Messages">Messages</button>
+      <button class="navbtn" data-page="profile" data-i18n="My Profile">My Profile</button>
+    </nav>
+    <main class="content" id="pageContent"></main>
+  </div>
+  <footer class="footer">CPM GLOBAL · PLAYER COMMUNITY</footer>
+</div>
+
+<!-- PENCERE VE BİLDİRİM -->
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="card" id="modalBody"></div>
+</div>
+<div id="toast" class="toast hidden" role="status"></div>
+
 <script>
-/* SUPABASE AYARLARI */
+/* =========================================================
+   AYARLAR VE DURUM
+   ========================================================= */
 const SUPABASE_URL = "https://wfrrsoxyuyvrcoemaenz.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_zSegRGjopmxxxW6jR3AoSA_etarkslm";
+const SUPABASE_ANON_KEY = "sb_publishable_zSegRGjopmxxxW6jR3AoSA_etarkslm";
 
 let db = null;
 let currentUser = null;
 let currentProfile = null;
 let authMode = "login";
+let switching = false;
+let currentPage = "home";
+let viewId = 0;          // Sayfa değişince eski sorgu sonuçlarını yok sayar
+let chatPartner = null;  // Açık olan sohbet
+let chatTimer = null;
 
 const $ = id => document.getElementById(id);
 
-function notify(message){
- $("toast").textContent = message;
- setTimeout(()=>{$("toast").textContent=""},4000);
+/* =========================================================
+   DİL / LANGUAGE  (varsayılan: İngilizce)
+   ========================================================= */
+const TURKISH = {
+  " copied.": " kopyalandı.",
+  " sign-in failed.": " ile giriş yapılamadı.",
+  " sign-in is not enabled yet.": " ile giriş henüz açık değil.",
+  "A password reset link was sent to your email.": "Şifre sıfırlama bağlantısı e-postana gönderildi.",
+  "About me": "Hakkımda",
+  "About the site": "Siteyi tanı",
+  "Accept the community rules to continue.": "Devam etmek için topluluk kurallarını kabul et.",
+  "Account": "Oluştur",
+  "Account created. Open the verification link in your email, then sign in.": "Kayıt oluşturuldu. E-postandaki doğrulama bağlantısını aç, sonra giriş yap.",
+  "Account settings": "Hesap",
+  "Add a new car": "Yeni araç ekle",
+  "Already have an account?": "Zaten hesabın var mı?",
+  "An international community platform for Car Parking Multiplayer players. Show off your garage, discover players and join in.": "Car Parking Multiplayer oyuncuları için tasarlanmış uluslararası topluluk platformu. Garajını sergile, oyuncuları keşfet ve topluluğa katıl.",
+  "Are you sure?": "Emin misin?",
+  "At least 6 characters": "En az 6 karakter",
+  "Back": "Hoş Geldin",
+  "CPM GLOBAL Community Rules\n\n1. Respect everyone.\n2. No cheating, scams or ads.\n3. Don't share other people's information.": "CPM GLOBAL Topluluk Kuralları\n\n1. Herkese saygılı davran.\n2. Hile, dolandırıcılık ve reklam yasak.\n3. Başkasının bilgilerini paylaşma.",
+  "CPM GLOBAL player": "CPM GLOBAL oyuncusu",
+  "Cancel": "Vazgeç",
+  "Car": "Araç",
+  "Car added.": "Araç eklendi.",
+  "Car name": "Araç adı",
+  "Car name is required.": "Araç adı gerekli.",
+  "Cars": "Araç",
+  "Change password": "Şifre değiştir",
+  "Chat with players by their CPM GLOBAL username.": "CPM GLOBAL kullanıcı adı üzerinden mesajlaş.",
+  "Chat:": "Sohbet:",
+  "Check your internet connection.": "İnternet bağlantını kontrol et.",
+  "Clan List": "Klanları",
+  "Clan created.": "Klan oluşturuldu.",
+  "Clan name": "Klan adı",
+  "Clan name is required.": "Klan adı gerekli.",
+  "Clans": "Klan",
+  "Clans and Events": "Klanlar ve Etkinlikler",
+  "Clans menu": "Klanlar",
+  "Close": "Kapat",
+  "Color": "Renk",
+  "Color HEX": "Renk HEX",
+  "Color must look like #C9A45C.": "Renk #C9A45C biçiminde olmalı.",
+  "Colors": "Renkler",
+  "Community": "Topluluk",
+  "Confirm Password": "Şifre Tekrar",
+  "Copy": "Kopyala",
+  "Could not delete (no database permission).": "Kayıt silinemedi (veritabanı izni yok).",
+  "Could not load the connection library. Reload the page.": "Bağlantı kütüphanesi yüklenemedi. Sayfayı yenile.",
+  "Could not load the feed: ": "Akış yüklenemedi: ",
+  "Could not save profile: ": "Profil kaydedilemedi: ",
+  "Could not update (no database permission).": "Güncellenemedi (veritabanı güncelleme izni yok).",
+  "Country": "Ülke",
+  "Country not set": "Ülke belirtilmemiş",
+  "Create": "Hesap",
+  "Create Account →": "Hesap Oluştur →",
+  "Create clan": "Klan oluştur",
+  "Create community meetups and in-game events.": "Topluluk buluşmaları ve oyun etkinlikleri oluştur.",
+  "Create event": "Etkinlik oluştur",
+  "Create your clan and introduce it to CPM GLOBAL players.": "Klanını oluştur ve CPM GLOBAL oyuncularına tanıt.",
+  "Date and time": "Tarih ve saat",
+  "Delete": "Sil",
+  "Description": "Açıklama",
+  "Discover players by username and view their profiles.": "Oyuncuları kullanıcı adına göre keşfet ve profillerini incele.",
+  "Display Name": "Görünen Ad",
+  "Display name": "Görünen ad",
+  "Don't have an account?": "Hesabın yok mu?",
+  "Edit": "Düzenle",
+  "Edit car": "Aracı düzenle",
+  "Edit clan": "Klanı düzenle",
+  "Edit event": "Etkinliği düzenle",
+  "Edit what the community sees.": "Toplulukta görünen bilgilerini düzenle.",
+  "Email": "E-posta",
+  "Enter a username.": "Kullanıcı adı yaz.",
+  "Enter your email address first.": "Önce e-posta adresini yaz.",
+  "Event List": "Etkinlikleri",
+  "Event created.": "Etkinlik oluşturuldu.",
+  "Event name": "Etkinlik adı",
+  "Event name and date are required.": "Etkinlik adı ve tarih gerekli.",
+  "Events": "Etkinlik",
+  "Events menu": "Etkinlikler",
+  "Exit": "Çıkış",
+  "Favorite": "Favori",
+  "Forgot password?": "Şifremi unuttum",
+  "Founder": "Kurucu",
+  "Game": "Oyun",
+  "Garage": "Garajı",
+  "Garage and Cars": "Garaj ve Araçlar",
+  "Garage menu": "Garaj",
+  "Hello": "Merhaba",
+  "Hide password": "Şifreyi gizle",
+  "Host": "Düzenleyen",
+  "I accept the": "",
+  "Image link": "Görsel bağlantısı",
+  "Join the CPM GLOBAL community.": "CPM GLOBAL topluluğuna katıl.",
+  "Join the Community": "Topluluğa Katıl",
+  "Library": "Kütüphanesi",
+  "List your cars and browse the community's.": "Araçlarını listele ve topluluğun araçlarını incele.",
+  "Loading clans...": "Klanlar yükleniyor...",
+  "Loading events...": "Etkinlikler yükleniyor...",
+  "Loading garage...": "Garaj yükleniyor...",
+  "Loading messages...": "Mesajlar yükleniyor...",
+  "Loading players...": "Oyuncular yükleniyor...",
+  "Loading posts...": "Paylaşımlar yükleniyor...",
+  "Loading...": "Yükleniyor...",
+  "Message founder": "Kurucuya yaz",
+  "Messages": "Mesajlar",
+  "Messages refresh every 10 seconds.": "Mesajlar 10 saniyede bir yenilenir.",
+  "My Profile": "Profilim",
+  "My garage": "Garajım",
+  "Network": "Ağı",
+  "New chat": "Yeni sohbet",
+  "New password": "Yeni şifre",
+  "No bio yet.": "Henüz bir açıklama yok.",
+  "No cars shared yet.": "Henüz araç paylaşılmamış.",
+  "No cars.": "Araç yok.",
+  "No clans found.": "Klan bulunamadı.",
+  "No database permission for this action: ": "Bu işlem için veritabanı izni yok: ",
+  "No matching color.": "Eşleşen renk yok.",
+  "No messages yet.": "Henüz mesaj yok.",
+  "No messages yet. Send the first one.": "Henüz mesaj yok. İlk mesajı gönder.",
+  "No past events.": "Geçmiş etkinlik yok.",
+  "No players found.": "Oyuncu bulunamadı.",
+  "No posts yet. Write the first one.": "Henüz paylaşım yok. İlk paylaşımı sen yap.",
+  "No upcoming events.": "Yaklaşan etkinlik yok.",
+  "OR": "VEYA",
+  "Open": "Aç",
+  "Open chat": "Sohbeti aç",
+  "Open the verification link in your email first.": "Önce e-postandaki doğrulama bağlantısını aç.",
+  "Overview": "Genel Bakış",
+  "Password": "Şifre",
+  "Password must be at least 6 characters.": "Şifre en az 6 karakter olmalı.",
+  "Passwords do not match.": "Şifreler eşleşmiyor.",
+  "Past": "Geçmiş",
+  "Pick a color, copy its HEX code and star your favorites.": "Renk seç, HEX kodunu kopyala, beğendiklerini yıldızla.",
+  "Pick a custom color": "Özel renk seç",
+  "Pick up where you left off.": "Topluluğa kaldığın yerden devam et.",
+  "Player": "Oyuncu",
+  "Player Network": "Oyuncu Ağı",
+  "Players": "Oyuncu",
+  "Players menu": "Oyuncular",
+  "Post published.": "Paylaşım yayınlandı.",
+  "Post to the community": "Topluluğa yaz",
+  "Private": "Özel",
+  "Profile": "Profilim",
+  "Profile not found.": "Profil bulunamadı.",
+  "Profile updated.": "Profil güncellendi.",
+  "Promote your clan, create events and talk to players.": "Klanını tanıt, etkinlik oluştur ve oyuncularla iletişim kur.",
+  "Publish event": "Etkinlik yayınla",
+  "Recipient username": "Alıcı kullanıcı adı",
+  "Record deleted.": "Kayıt silindi.",
+  "Remember me": "Beni hatırla",
+  "Repeat it": "Tekrar gir",
+  "Repeat new password": "Yeni şifre tekrar",
+  "Save": "Kaydet",
+  "Save car": "Aracı kaydet",
+  "Save password": "Şifreyi kaydet",
+  "Save profile": "Profili kaydet",
+  "Search": "Ara",
+  "Search HEX code or color name...": "HEX kodu veya renk adı ara...",
+  "Search clans...": "Klan ara...",
+  "Search players by username and view their profiles and garages.": "Oyuncuları kullanıcı adına göre ara, profillerini ve garajlarını incele.",
+  "Search username...": "Kullanıcı adı ara...",
+  "Select to copy:": "Kopyalamak için seç:",
+  "Send": "Gönder",
+  "Send message": "Mesaj gönder",
+  "Set a new password": "Yeni şifre belirle",
+  "Share": "Paylaş",
+  "Share something with the community...": "Toplulukla bir şey paylaş...",
+  "Share your cars, designs and color combos with the community.": "Araçlarını, tasarımlarını ve renk kombinasyonlarını toplulukla paylaş.",
+  "Show password": "Şifreyi göster",
+  "Showroom": "Garajı",
+  "Sign In": "Giriş Yap",
+  "Sign In to Your Account": "Hesabına Giriş Yap",
+  "Sign In →": "Giriş Yap →",
+  "Sign Up": "Kayıt Ol",
+  "Sign out": "Çıkış yap",
+  "Signed out.": "Oturum kapatıldı.",
+  "The image link must start with https://.": "Görsel bağlantısı https:// ile başlamalı.",
+  "This email is already registered.": "Bu e-posta zaten kayıtlı.",
+  "This record already exists (the name may be taken).": "Bu kayıt zaten var (ad alınmış olabilir).",
+  "This record will be permanently deleted.": "Bu kayıt kalıcı olarak silinecek.",
+  "Upcoming": "Yaklaşan",
+  "Updated.": "Güncellendi.",
+  "User not found.": "Kullanıcı bulunamadı.",
+  "Username": "Kullanıcı Adı",
+  "Username must be 3-20 characters: letters, numbers and _.": "Kullanıcı adı 3-20 karakter olmalı; harf, rakam ve _ kullan.",
+  "View": "İncele",
+  "View profile": "Profili gör",
+  "Welcome": "Tekrar",
+  "Welcome to the CPM GLOBAL community hub.": "CPM GLOBAL topluluk merkezine hoş geldin.",
+  "With Apple": "Apple ile",
+  "With Google": "Google ile",
+  "Working...": "İşlem yapılıyor...",
+  "Write a message.": "Mesaj yaz.",
+  "Write something first.": "Önce bir paylaşım yaz.",
+  "Wrong email or password.": "E-posta veya şifre hatalı.",
+  "Yes, delete": "Evet, sil",
+  "You": "Sen",
+  "You can't message yourself.": "Kendine mesaj gönderemezsin.",
+  "Your full name": "Adın Soyadın",
+  "Your garage is empty.": "Garajında henüz araç yok.",
+  "Your message": "Mesajın",
+  "Your password was updated.": "Şifren güncellendi.",
+  "all": "tümü",
+  "blue": "mavi",
+  "community rules": "Topluluk kurallarını",
+  "favorites": "favoriler",
+  "green": "yeşil",
+  "name@mail.com": "ornek@mail.com",
+  "neutral": "nötr",
+  "orange": "turuncu",
+  "pink": "pembe",
+  "purple": "mor",
+  "red": "kırmızı",
+  "terms-suffix": "kabul ediyorum",
+  "turquoise": "turkuaz",
+  "username": "kullaniciadi",
+  "yellow": "sarı",
+  "← All chats": "← Tüm sohbetler"
+};
+
+let lang = localStorage.getItem("cpm_lang") === "tr" ? "tr" : "en";
+const t = key => (lang === "tr" ? TURKISH[key] ?? key : key.replace(/ menu$/, ""));
+const locale = () => (lang === "tr" ? "tr-TR" : "en-US");
+
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.dataset.i18n;
+    el.textContent = key === "terms-suffix" && lang === "en" ? "" : t(key);
+  });
+  document.querySelectorAll("[data-ph]").forEach(el => (el.placeholder = t(el.dataset.ph)));
+  document.querySelectorAll(".lang-btn").forEach(el => (el.textContent = lang === "en" ? "TR" : "EN"));
+  renderAuth();
 }
 
-function showAuthHome(){
- $("authPage").classList.add("hidden");
- $("authHome").classList.remove("hidden");
- $("authMessage").textContent="";
+function toggleLang() {
+  lang = lang === "en" ? "tr" : "en";
+  localStorage.setItem("cpm_lang", lang);
+  closeModal();
+  applyLang();
+  if (currentUser) showPage(currentPage);
 }
 
-function openAuth(mode){
- authMode=mode;
- $("authHome").classList.add("hidden");
- $("authPage").classList.remove("hidden");
- $("authTitle").textContent=mode==="signup"?"Hesap oluştur":"Giriş yap";
- $("authDescription").textContent=mode==="signup"?"CPM GLOBAL'e ücretsiz katıl.":"Hesabına giriş yap.";
- $("usernameField").classList.toggle("hidden",mode!=="signup");
- $("authSubmit").textContent=mode==="signup"?"Kaydol":"Giriş yap";
- $("authMessage").textContent="";
- $("password").value="";
+/* =========================================================
+   YARDIMCILAR
+   ========================================================= */
+function esc(value) {
+  const map = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+  return String(value ?? "").replace(/[&<>"']/g, c => map[c]);
 }
 
-function initializeSupabase(){
- if(!window.supabase){
-  $("homeMessage").textContent="Bağlantı kütüphanesi yüklenemedi. Sayfayı yenile.";
-  return;
- }
- db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
- db.auth.onAuthStateChange((_event,session)=>{
-  if(session?.user){
-   currentUser=session.user;
-   setTimeout(loadApplication,0);
-  }else{
-   currentUser=null;
-   $("app").classList.add("hidden");
-   $("authHome").classList.remove("hidden");
+function notify(message) {
+  const toast = $("toast");
+  toast.textContent = message;
+  toast.classList.remove("hidden");
+  clearTimeout(notify.timer);
+  notify.timer = setTimeout(() => toast.classList.add("hidden"), 3200);
+}
+
+function friendlyError(error) {
+  const text = error?.message || String(error);
+  if (/Invalid login credentials/i.test(text)) return t("Wrong email or password.");
+  if (/Email not confirmed/i.test(text)) return t("Open the verification link in your email first.");
+  if (/already registered/i.test(text)) return t("This email is already registered.");
+  if (/duplicate key/i.test(text)) return t("This record already exists (the name may be taken).");
+  if (/row-level security|permission denied/i.test(text)) return t("No database permission for this action: ") + text;
+  if (/Failed to fetch|NetworkError/i.test(text)) return t("Check your internet connection.");
+  return text;
+}
+
+const fmtDate = value => new Date(value).toLocaleDateString(locale());
+const fmtDateTime = value => new Date(value).toLocaleString(locale(), { dateStyle: "medium", timeStyle: "short" });
+const initial = profile => esc((profile?.display_name || profile?.username || "O").slice(0, 1).toUpperCase());
+const displayName = profile => profile?.display_name || profile?.username || t("CPM GLOBAL player");
+const safeUrl = url => (/^https?:\/\//i.test(url || "") ? url : "");
+const safeColor = color => (/^#[0-9a-f]{6}$/i.test(color || "") ? color : "");
+const empty = text => `<div class="empty">${esc(text)}</div>`;
+
+function heading(first, second, sub) {
+  return `<h1 class="page-title">${first} <span>${second}</span></h1><p class="page-sub">${sub}</p>`;
+}
+
+function field(label, id, attrs = "", value = "") {
+  return `<div class="field"><label for="${id}">${label}</label>
+    <input id="${id}" value="${esc(value)}" ${attrs}></div>`;
+}
+
+function area(label, id, value = "", max = 500) {
+  return `<div class="field"><label for="${id}">${label}</label>
+    <textarea id="${id}" maxlength="${max}">${esc(value)}</textarea></div>`;
+}
+
+async function copyText(value) {
+  try {
+    await navigator.clipboard.writeText(value);
+    notify(value + t(" copied."));
+  } catch {
+    prompt(t("Select to copy:"), value);
   }
- });
- checkSession();
 }
 
-async function checkSession(){
- if(!db)return;
- const {data,error}=await db.auth.getSession();
- if(error){console.error(error);return;}
- if(data.session){
-  currentUser=data.session.user;
-  await loadApplication();
- }
+// Kullanıcı kimliklerinden profil bilgilerini getirir
+async function profilesById(ids) {
+  const unique = [...new Set(ids.filter(Boolean))];
+  if (!unique.length) return {};
+  const { data } = await db.from("profiles").select("id,username,display_name").in("id", unique);
+  return Object.fromEntries((data || []).map(p => [p.id, p]));
 }
 
-async function submitAuth(){
- if(!db){
-  $("authMessage").textContent="Supabase bağlantısı kurulamadı.";
-  return;
- }
- const email=$("email").value.trim();
- const password=$("password").value;
- if(!email||!password){
-  $("authMessage").textContent="E-posta ve şifre alanlarını doldur.";
-  return;
- }
- $("authSubmit").disabled=true;
- $("authMessage").textContent="İşlem yapılıyor...";
- try{
-  if(authMode==="signup"){
-   const username=$("signupUsername").value.trim().toLowerCase();
-   if(!/^[a-z0-9_]{3,20}$/.test(username)){
-    throw new Error("Kullanıcı adı 3-20 karakter olmalı. Harf, rakam ve _ kullan.");
-   }
-   if(password.length<6)throw new Error("Şifre en az 6 karakter olmalı.");
-   const {data,error}=await db.auth.signUp({
-    email,password,
-    options:{data:{username}}
-   });
-   if(error)throw error;
-   if(data.user){
-    if(data.session){
-     currentUser=data.user;
-     await saveInitialProfile(username);
-     await loadApplication();
-    }else{
-     $("authMessage").textContent="Kayıt oluşturuldu. E-posta doğrulaması gerekiyorsa gelen kutunu kontrol et.";
+// Kayıt sayısını getirir
+async function countRows(table, column, value) {
+  let query = db.from(table).select("*", { count: "exact", head: true });
+  if (column) query = query.eq(column, value);
+  const { count, error } = await query;
+  return error ? "–" : count ?? 0;
+}
+
+// Tüm kaydetme işlemleri için ortak hata yakalama
+async function run(button, task) {
+  if (button) button.disabled = true;
+  try {
+    await task();
+  } catch (error) {
+    console.error(error);
+    notify(friendlyError(error));
+  } finally {
+    if (button) button.disabled = false;
+  }
+}
+
+async function must(query) {
+  const { data, error } = await query;
+  if (error) throw error;
+  return data;
+}
+
+/* =========================================================
+   PENCERE (MODAL)
+   ========================================================= */
+function openModal(html) {
+  $("modalBody").innerHTML = html;
+  $("modal").classList.remove("hidden");
+  document.body.classList.add("locked");
+}
+
+function closeModal() {
+  $("modal").classList.add("hidden");
+  $("modalBody").innerHTML = "";
+  document.body.classList.remove("locked");
+}
+
+function confirmModal(text, onYes) {
+  openModal(`<h3>${t("Are you sure?")}</h3><p>${esc(text)}</p>
+    <div class="actions">
+      <button class="btn danger" id="yesButton">${t("Yes, delete")}</button>
+      <button class="btn" data-act="close">${t("Cancel")}</button>
+    </div>`);
+  $("yesButton").onclick = event => run(event.target, async () => {
+    await onYes();
+    closeModal();
+  });
+}
+
+function deleteRecord(table, id, ownerColumn) {
+  confirmModal(t("This record will be permanently deleted."), async () => {
+    const rows = await must(db.from(table).delete().eq("id", id).eq(ownerColumn, currentUser.id).select("id"));
+    if (!rows?.length) throw new Error(t("Could not delete (no database permission)."));
+    notify(t("Record deleted."));
+    showPage(currentPage);
+  });
+}
+
+/* =========================================================
+   GİRİŞ / KAYIT
+   ========================================================= */
+function setAuth(mode) {
+  authMode = mode;
+  $("authOverlay").classList.remove("hidden");
+  renderAuth();
+}
+
+function closeAuth() {
+  $("authOverlay").classList.add("hidden");
+  $("authError").textContent = "";
+}
+
+function renderAuth() {
+  const signup = authMode === "signup";
+  $("authTitle").innerHTML = signup ? `${t("Create")} <span>${t("Account")}</span>` : `${t("Welcome")} <span>${t("Back")}</span>`;
+  $("authSubtitle").textContent = signup ? t("Join the CPM GLOBAL community.") : t("Pick up where you left off.");
+  $("stage").classList.toggle("signup", signup);
+  $("nameField").classList.toggle("hidden", !signup);
+  $("usernameField").classList.toggle("hidden", !signup);
+  $("confirmField").classList.toggle("hidden", !signup);
+  $("loginRow").classList.toggle("hidden", signup);
+  $("termsRow").classList.toggle("hidden", !signup);
+  $("authSubmit").textContent = signup ? t("Create Account \u2192") : t("Sign In \u2192");
+  $("switchText").textContent = signup ? t("Already have an account?") : t("Don't have an account?");
+  $("switchButton").textContent = signup ? t("Sign In") : t("Sign Up");
+  $("password").autocomplete = signup ? "new-password" : "current-password";
+  $("authError").textContent = "";
+}
+
+// Parçalar ortada birleşir, parlar ve diğer form açılır
+function toggleAuth() {
+  if (switching) return;
+  switching = true;
+  const next = authMode === "login" ? "signup" : "login";
+  const stage = $("stage");
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    setAuth(next);
+    switching = false;
+    return;
+  }
+  $("authOverlay").scrollTo({ top: 0, behavior: "smooth" });
+  stage.classList.add("switching");
+  setTimeout(() => stage.classList.add("flash"), 600);
+  setTimeout(() => {
+    setAuth(next);
+    stage.classList.remove("switching");
+  }, 950);
+  setTimeout(() => {
+    stage.classList.remove("flash");
+    switching = false;
+  }, 1600);
+}
+
+function togglePw(id, button) {
+  const input = $(id);
+  const show = input.type === "password";
+  input.type = show ? "text" : "password";
+  button.setAttribute("aria-label", show ? t("Hide password") : t("Show password"));
+  button.style.opacity = show ? ".5" : "1";
+}
+
+function showRules(event) {
+  event.preventDefault();
+  alert(t("CPM GLOBAL Community Rules\n\n1. Respect everyone.\n2. No cheating, scams or ads.\n3. Don't share other people's information."));
+}
+
+async function socialLogin(provider) {
+  if (!db) return;
+  const name = provider === "google" ? "Google" : "Apple";
+  try {
+    const response = await fetch(SUPABASE_URL + "/auth/v1/settings", { headers: { apikey: SUPABASE_ANON_KEY } });
+    const config = await response.json();
+    if (!config.external?.[provider]) {
+      $("authError").textContent = name + t(" sign-in is not enabled yet.");
+      return;
     }
-   }
-  }else{
-   const {data,error}=await db.auth.signInWithPassword({email,password});
-   if(error)throw error;
-   currentUser=data.user;
-   await loadApplication();
+    await must(db.auth.signInWithOAuth({ provider, options: { redirectTo: location.origin + location.pathname } }));
+  } catch {
+    $("authError").textContent = name + t(" sign-in failed.");
   }
- }catch(error){
-  $("authMessage").textContent=error.message||"Bir hata oluştu.";
- }finally{
-  $("authSubmit").disabled=false;
- }
 }
 
-async function saveInitialProfile(username){
- if(!db||!currentUser)return;
- const {error}=await db.from("profiles").upsert({
-  id:currentUser.id,
-  username
- },{onConflict:"id"});
- if(error)console.error("Profil kaydı:",error.message);
+async function submitAuth(event) {
+  event.preventDefault();
+  if (!db) return;
+  const email = $("email").value.trim();
+  const password = $("password").value;
+  const signup = authMode === "signup";
+  if (signup && !$("terms").checked) {
+    $("authError").textContent = t("Accept the community rules to continue.");
+    return;
+  }
+  localStorage.setItem("cpm_remember", signup || $("remember").checked ? "1" : "0");
+  $("authSubmit").disabled = true;
+  $("authError").textContent = t("Working...");
+  try {
+    if (signup) {
+      const username = $("username").value.trim().toLowerCase();
+      const name = $("displayName").value.trim();
+      if (!/^[a-z0-9_]{3,20}$/.test(username)) {
+        throw new Error(t("Username must be 3-20 characters: letters, numbers and _."));
+      }
+      if (password !== $("confirmPassword").value) throw new Error(t("Passwords do not match."));
+      const data = await must(db.auth.signUp({
+        email,
+        password,
+        options: { data: { username, display_name: name }, emailRedirectTo: location.origin + location.pathname }
+      }));
+      if (data.session) await enterApp(data.user);
+      else $("authError").textContent = t("Account created. Open the verification link in your email, then sign in.");
+    } else {
+      const data = await must(db.auth.signInWithPassword({ email, password }));
+      await enterApp(data.user);
+    }
+  } catch (error) {
+    $("authError").textContent = friendlyError(error);
+  } finally {
+    $("authSubmit").disabled = false;
+  }
 }
 
-async function logout(){
- if(db)await db.auth.signOut();
- currentUser=null;
- currentProfile=null;
- $("app").classList.add("hidden");
- $("authHome").classList.remove("hidden");
+async function forgotPassword(event) {
+  event.preventDefault();
+  if (!db) return;
+  const email = $("email").value.trim();
+  if (!email) {
+    $("authError").textContent = t("Enter your email address first.");
+    return;
+  }
+  const { error } = await db.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+  $("authError").textContent = error ? friendlyError(error) : t("A password reset link was sent to your email.");
 }
 
-async function loadApplication(){
- if(!currentUser||!db)return;
- $("authHome").classList.add("hidden");
- $("authPage").classList.add("hidden");
- $("app").classList.remove("hidden");
- await loadProfile();
- await loadFeed();
- await loadVehicles();
- await loadClans();
- await loadEvents();
+// Şifre sıfırlama bağlantısından gelince ve profilden şifre değiştirirken
+function passwordModal() {
+  openModal(`<h3>${t("Set a new password")}</h3>
+    ${field(t("New password"), "newPass", 'type="password" minlength="6" autocomplete="new-password"')}
+    ${field(t("Repeat new password"), "newPass2", 'type="password" minlength="6" autocomplete="new-password"')}
+    <div class="actions">
+      <button class="btn primary" id="passButton">${t("Save password")}</button>
+      <button class="btn" data-act="close">${t("Cancel")}</button>
+    </div>`);
+  $("passButton").onclick = event => run(event.target, async () => {
+    const password = $("newPass").value;
+    if (password.length < 6) throw new Error(t("Password must be at least 6 characters."));
+    if (password !== $("newPass2").value) throw new Error(t("Passwords do not match."));
+    await must(db.auth.updateUser({ password }));
+    closeModal();
+    notify(t("Your password was updated."));
+  });
 }
 
-async function loadProfile(){
- const {data,error}=await db.from("profiles").select("*").eq("id",currentUser.id).maybeSingle();
- if(error){console.error(error);notify("Profil bilgileri alınamadı.");return;}
- currentProfile=data;
- if(data){
-  $("profileUsername").value=data.username||"";
-  $("profileDisplayName").value=data.display_name||"";
-  $("profileCountry").value=data.country||"";
-  $("profileBio").value=data.bio||"";
-  $("topUsername").textContent="@"+(data.username||"oyuncu");
-  $("profileHeading").textContent=data.display_name||data.username||"Profilim";
- }else{
-  const username=currentUser.user_metadata?.username||"";
-  $("topUsername").textContent=currentUser.email||"Oyuncu";
-  $("profileUsername").value=username;
-  if(username)await saveInitialProfile(username);
- }
+async function enterApp(user) {
+  currentUser = user;
+  await loadProfile();
+  $("publicSite").classList.add("hidden");
+  $("authOverlay").classList.add("hidden");
+  $("application").classList.remove("hidden");
+  $("topUsername").textContent = currentProfile.username || user.email;
+  showPage("home");
 }
 
-async function saveProfile(){
- const username=$("profileUsername").value.trim().toLowerCase();
- if(!/^[a-z0-9_]{3,20}$/.test(username)){
-  notify("Kullanıcı adı 3-20 karakter olmalı.");
-  return;
- }
- const record={
-  id:currentUser.id,
-  username,
-  display_name:$("profileDisplayName").value.trim(),
-  country:$("profileCountry").value.trim(),
-  bio:$("profileBio").value.trim()
- };
- const {error}=await db.from("profiles").upsert(record,{onConflict:"id"});
- if(error){notify("Profil kaydedilemedi: "+error.message);return;}
- notify("Profil kaydedildi.");
- await loadProfile();
-}
-
-function go(name,button){
- document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
- $("page-"+name).classList.add("active");
- document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
- if(button)button.classList.add("active");
- if(name==="messages")loadMessages();
- if(name==="players")searchPlayers();
-}
-
-async function searchPlayers(){
- const q=$("playerSearch").value.trim().toLowerCase();
- let request=db.from("profiles").select("id,username,display_name,country,bio").limit(30);
- if(q)request=request.ilike("username","%"+q+"%");
- const {data,error}=await request;
- if(error){$("playerResults").textContent=error.message;return;}
- $("playerResults").innerHTML="";
- (data||[]).forEach(p=>{
-  const div=document.createElement("div");
-  div.className="item";
-  div.textContent="@"+(p.username||"oyuncu")+" · "+(p.display_name||"");
-  $("playerResults").appendChild(div);
- });
- if(!data?.length)$("playerResults").textContent="Oyuncu bulunamadı.";
-}
-
-async function loadFeed(){
- const {data,error}=await db.from("posts").select("*").order("created_at",{ascending:false}).limit(20);
- if(error){$("feedList").textContent="Akış yüklenemedi.";return;}
- $("feedList").innerHTML="";
- (data||[]).forEach(p=>{
-  const div=document.createElement("div");
-  div.className="item";
-  div.textContent=p.content||"Gönderi";
-  $("feedList").appendChild(div);
- });
- if(!data?.length)$("feedList").textContent="Henüz gönderi yok.";
-}
-
-/* ARAÇLAR */
-async function addVehicle(){
- const name=$("carName").value.trim();
- if(!name){notify("Araç adını yaz.");return;}
- const {error}=await db.from("vehicles").insert({
-  owner_id:currentUser.id,
-  title:name,
-  color_hex:$("carColor").value.trim(),
-  description:$("carDescription").value.trim()
- });
- if(error){notify("Araç eklenemedi: "+error.message);return;}
- $("carName").value="";
- $("carColor").value="";
- $("carDescription").value="";
- notify("Araç paylaşıldı.");
- loadVehicles();
-}
-
-async function loadVehicles(){
- const {data,error}=await db.from("vehicles").select("*").order("created_at",{ascending:false}).limit(30);
- if(error){$("vehicleList").textContent="Garaj yüklenemedi: "+error.message;return;}
- $("vehicleList").innerHTML="";
- (data||[]).forEach(v=>{
-  const div=document.createElement("div");
-  div.className="item";
-  div.textContent=(v.title||"Araç")+" · "+(v.color_hex||"Renk belirtilmedi")+" — "+(v.description||"");
-  $("vehicleList").appendChild(div);
- });
- if(!data?.length)$("vehicleList").textContent="Henüz araç paylaşılmadı.";
-}
-
-/* KLANLAR */
-async function addClan(){
- const name=$("clanName").value.trim();
- if(!name){notify("Klan adı yaz.");return;}
- const {error}=await db.from("clans").insert({
-  owner_id:currentUser.id,
-  name,
-  description:$("clanDescription").value.trim()
- });
- if(error){notify("Klan oluşturulamadı: "+error.message);return;}
- $("clanName").value="";
- $("clanDescription").value="";
- notify("Klan oluşturuldu.");
- loadClans();
-}
-
-async function loadClans(){
- const {data,error}=await db.from("clans").select("*").order("created_at",{ascending:false}).limit(30);
- if(error){$("clanList").textContent="Klanlar yüklenemedi: "+error.message;return;}
- $("clanList").innerHTML="";
- (data||[]).forEach(c=>{
-  const div=document.createElement("div");
-  div.className="item";
-  div.textContent=(c.name||"Klan")+" — "+(c.description||"");
-  $("clanList").appendChild(div);
- });
- if(!data?.length)$("clanList").textContent="Henüz klan oluşturulmadı.";
-}
-
-/* ETKİNLİKLER */
-async function addEvent(){
- const name=$("eventName").value.trim();
- if(!name){notify("Etkinlik adı yaz.");return;}
- const inputDate=$("eventDate").value;
- const {error}=await db.from("events").insert({
-  creator_id:currentUser.id,
-  title:name,
-  event_at:inputDate?new Date(inputDate).toISOString():null,
-  description:$("eventDescription").value.trim()
- });
- if(error){notify("Etkinlik oluşturulamadı: "+error.message);return;}
- $("eventName").value="";
- $("eventDate").value="";
- $("eventDescription").value="";
- notify("Etkinlik yayınlandı.");
- loadEvents();
-}
-
-async function loadEvents(){
- const {data,error}=await db.from("events").select("*").order("created_at",{ascending:false}).limit(30);
- if(error){$("eventList").textContent="Etkinlikler yüklenemedi: "+error.message;return;}
- $("eventList").innerHTML="";
- (data||[]).forEach(e=>{
-  const div=document.createElement("div");
-  div.className="item";
-  const date=e.event_at?new Date(e.event_at).toLocaleString("tr-TR"):"Tarih belirtilmedi";
-  div.textContent=(e.title||"Etkinlik")+" · "+date+" — "+(e.description||"");
-  $("eventList").appendChild(div);
- });
- if(!data?.length)$("eventList").textContent="Henüz etkinlik yok.";
-}
-
-/* MESAJLAR */
-async function sendMessage(){
- const username=$("messageTo").value.trim().toLowerCase();
- const content=$("messageText").value.trim();
- if(!username||!content){notify("Alıcı ve mesaj gerekli.");return;}
- const {data:recipient,error:findError}=await db.from("profiles").select("id").eq("username",username).maybeSingle();
- if(findError||!recipient){notify("Kullanıcı bulunamadı.");return;}
- const {error}=await db.from("messages").insert({
-  sender_id:currentUser.id,
-  recipient_id:recipient.id,
-  body:content
- });
- if(error){notify("Mesaj gönderilemedi: "+error.message);return;}
- $("messageText").value="";
- notify("Mesaj gönderildi.");
- loadMessages();
-}
-
-async function loadMessages(){
- const {data,error}=await db.from("messages")
- .select("*")
- .or("sender_id.eq."+currentUser.id+",recipient_id.eq."+currentUser.id)
- .order("created_at",{ascending:false})
- .limit(50);
- if(error){$("messageList").textContent="Mesajlar yüklenemedi: "+error.message;return;}
- $("messageList").innerHTML="";
- (data||[]).forEach(m=>{
-  const div=document.createElement("div");
-  div.className="item";
-  div.textContent=(m.sender_id===currentUser.id?"Sen: ":"Gelen mesaj: ")+(m.body||"");
-  $("messageList").appendChild(div);
- });
- if(!data?.length)$("messageList").textContent="Henüz mesaj yok.";
-}
-
-/* 300 RENK */
-const colors=[];
-for(let i=0;i<300;i++){
- const hue=Math.round((i/300)*360);
- const sat=45+(i%4)*12;
- const light=30+((Math.floor(i/4)%5)*10);
- const hex="#"+hueToRgb(hue,sat,light);
- colors.push(hex);
-}
-
-function hueToRgb(h,s,l){
- s/=100;l/=100;
- const k=n=>(n+h/30)%12;
- const a=s*Math.min(l,1-l);
- const f=n=>Math.round(255*(l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)))));
- return [f(0),f(8),f(4)].map(v=>v.toString(16).padStart(2,"0")).join("").toUpperCase();
-}
-
-function renderColors(list){
- $("colorGrid").innerHTML="";
- list.forEach(color=>{
-  const div=document.createElement("div");
-  div.className="swatch";
-  const colorBox=document.createElement("div");
-  colorBox.className="swatch-color";
-  colorBox.style.background=color;
-  const btn=document.createElement("button");
-  btn.textContent=color;
-  btn.onclick=async()=>{
-   try{
-    await navigator.clipboard.writeText(color);
-    notify(color+" kopyalandı.");
-   }catch(e){
-    notify("HEX: "+color);
-   }
+// Profil yoksa (e-posta doğrulamalı kayıtlarda) ilk girişte oluşturur
+async function loadProfile() {
+  const { data, error } = await db.from("profiles").select("*").eq("id", currentUser.id).maybeSingle();
+  if (data) {
+    currentProfile = data;
+    return;
+  }
+  const meta = currentUser.user_metadata || {};
+  const username = meta.username || "oyuncu_" + currentUser.id.slice(0, 8);
+  currentProfile = {
+    id: currentUser.id,
+    username,
+    display_name: meta.display_name || meta.full_name || username,
+    bio: "",
+    country: ""
   };
-  div.append(colorBox,btn);
-  $("colorGrid").appendChild(div);
- });
+  if (!error) {
+    const { error: saveError } = await db.from("profiles").upsert(currentProfile, { onConflict: "id" });
+    if (saveError) notify(t("Could not save profile: ") + friendlyError(saveError));
+  }
 }
 
-function filterColors(){
- const q=$("colorSearch").value.toUpperCase();
- renderColors(colors.filter(c=>c.includes(q)));
+async function logout() {
+  await db.auth.signOut();
+  leaveApp();
+  notify(t("Signed out."));
 }
 
-initializeSupabase();
-renderColors(colors);
+function leaveApp() {
+  clearInterval(chatTimer);
+  closeModal();
+  currentUser = null;
+  currentProfile = null;
+  chatPartner = null;
+  $("application").classList.add("hidden");
+  $("publicSite").classList.remove("hidden");
+  setAuth("login");
+}
+
+/* =========================================================
+   SAYFA YÖNETİMİ
+   ========================================================= */
+function showPage(page) {
+  currentPage = page;
+  viewId++;
+  clearInterval(chatTimer);
+  document.querySelectorAll(".navbtn").forEach(button => {
+    const active = button.dataset.page === page;
+    button.classList.toggle("active", active);
+    if (active) button.scrollIntoView({ block: "nearest", inline: "center" });
+  });
+  const pages = {
+    home: pageHome,
+    players: pagePlayers,
+    colors: pageColors,
+    garage: pageGarage,
+    clans: pageClans,
+    events: pageEvents,
+    messages: pageMessages,
+    profile: pageProfile
+  };
+  const content = $("pageContent");
+  content.classList.remove("content");
+  void content.offsetWidth;       // geçiş animasyonunu yeniden başlatır
+  content.classList.add("content");
+  content.innerHTML = "";
+  pages[page]();
+}
+
+/* =========================================================
+   GENEL BAKIŞ VE TOPLULUK AKIŞI
+   ========================================================= */
+function pageHome() {
+  const stats = [["statPlayers", t("Players")], ["statCars", t("Cars")], ["statClans", t("Clans")], ["statEvents", t("Events")]];
+  $("pageContent").innerHTML =
+    heading(t("Hello"), esc(displayName(currentProfile)), t("Welcome to the CPM GLOBAL community hub.")) +
+    `<div class="stats">${stats.map(([id, label]) => `<div class="stat"><b id="${id}">…</b><span>${label}</span></div>`).join("")}</div>
+    <div class="card">
+      <h3>${t("Post to the community")}</h3>
+      <div class="field"><textarea id="postText" maxlength="500" placeholder="${t("Share something with the community...")}"></textarea></div>
+      <div class="counter" id="postCounter">0 / 500</div>
+      <button class="btn primary" data-act="post">${t("Share")}</button>
+    </div>
+    <div class="list" id="feed">${empty(t("Loading posts..."))}</div>`;
+  $("postText").oninput = event => {
+    $("postCounter").textContent = event.target.value.length + " / 500";
+  };
+  loadStats();
+  loadFeed();
+}
+
+async function loadStats() {
+  const view = viewId;
+  const counts = await Promise.all(["profiles", "vehicles", "clans", "events"].map(t => countRows(t)));
+  if (view !== viewId) return;
+  ["statPlayers", "statCars", "statClans", "statEvents"].forEach((id, i) => ($(id).textContent = counts[i]));
+}
+
+async function loadFeed() {
+  const view = viewId;
+  const { data, error } = await db.from("posts")
+    .select("id,user_id,content,created_at")
+    .order("created_at", { ascending: false })
+    .limit(30);
+  const owners = await profilesById((data || []).map(p => p.user_id));
+  if (view !== viewId) return;
+  if (error) return ($("feed").innerHTML = empty(t("Could not load the feed: ") + friendlyError(error)));
+  $("feed").innerHTML = data.length ? data.map(post => {
+    const owner = owners[post.user_id];
+    const mine = post.user_id === currentUser.id;
+    return `<article class="item">
+      <div class="avatar">${initial(owner)}</div>
+      <div class="item-body">
+        <h3>${esc(mine ? t("You") : displayName(owner))} <span class="tag">${fmtDate(post.created_at)}</span></h3>
+        <p>${esc(post.content)}</p>
+        <div class="actions">
+          ${mine
+            ? `<button class="btn small danger" data-act="delPost" data-id="${esc(post.id)}">${t("Delete")}</button>`
+            : `<button class="btn small" data-act="player" data-id="${esc(post.user_id)}">${t("View profile")}</button>`}
+        </div>
+      </div>
+    </article>`;
+  }).join("") : empty(t("No posts yet. Write the first one."));
+}
+
+function createPost(button) {
+  const content = $("postText").value.trim();
+  if (!content) return notify(t("Write something first."));
+  run(button, async () => {
+    await must(db.from("posts").insert({ user_id: currentUser.id, content }));
+    notify(t("Post published."));
+    showPage("home");
+  });
+}
+
+/* =========================================================
+   OYUNCULAR
+   ========================================================= */
+function pagePlayers() {
+  $("pageContent").innerHTML =
+    heading(t("Player"), t("Network"), t("Search players by username and view their profiles and garages.")) +
+    `<div class="toolbar">
+      <input id="playerSearch" class="searchbox" placeholder="${t("Search username...")}">
+      <button class="btn primary" data-act="searchPlayers">${t("Search")}</button>
+    </div>
+    <div class="list" id="playerResults">${empty(t("Loading players..."))}</div>`;
+  $("playerSearch").onkeydown = event => {
+    if (event.key === "Enter") searchPlayers();
+  };
+  searchPlayers();
+}
+
+async function searchPlayers() {
+  const view = viewId;
+  const term = $("playerSearch").value.trim().toLowerCase().replace(/[%_\\]/g, "\\$&");
+  let query = db.from("profiles").select("id,username,display_name,country,bio").limit(30);
+  query = term ? query.ilike("username", `%${term}%`) : query.order("username");
+  const { data, error } = await query;
+  if (view !== viewId) return;
+  if (error) return ($("playerResults").innerHTML = empty(friendlyError(error)));
+  $("playerResults").innerHTML = data.length ? data.map(player => `
+    <div class="item">
+      <div class="avatar">${initial(player)}</div>
+      <div class="item-body">
+        <h3>${esc(displayName(player))}</h3>
+        <p>@${esc(player.username)}${player.country ? " · " + esc(player.country) : ""}</p>
+      </div>
+      <button class="btn small" data-act="player" data-id="${esc(player.id)}">${t("View")}</button>
+    </div>`).join("") : empty(t("No players found."));
+}
+
+async function openPlayer(id) {
+  openModal(`<p>${t("Loading...")}</p>`);
+  const [profile, cars] = await Promise.all([
+    db.from("profiles").select("id,username,display_name,country,bio").eq("id", id).maybeSingle(),
+    db.from("vehicles").select("title,image_url,color_hex,description").eq("owner_id", id).limit(20)
+  ]);
+  const player = profile.data;
+  if (!player) return openModal(`<p>${t("Profile not found.")}</p><button class="btn" data-act="close">${t("Close")}</button>`);
+  openModal(`
+    <div class="profile-head">
+      <div class="avatar big">${initial(player)}</div>
+      <div><h3>${esc(displayName(player))}</h3><span class="muted">@${esc(player.username)}</span></div>
+    </div>
+    <p>${esc(player.country || t("Country not set"))}</p>
+    <p>${esc(player.bio || t("No bio yet."))}</p>
+    <h3>${t("Garage")}</h3>
+    <div class="list">${cars.data?.length ? cars.data.map(car => vehicleCard(car)).join("") : empty(t("No cars."))}</div>
+    <div class="actions">
+      ${player.id === currentUser.id ? "" : `<button class="btn primary" data-act="chat" data-id="${esc(player.id)}">${t("Send message")}</button>`}
+      <button class="btn" data-act="close">${t("Close")}</button>
+    </div>`);
+}
+
+/* =========================================================
+   RENK KÜTÜPHANESİ
+   ========================================================= */
+function hslToHex(h, s, l) {
+  const a = (s / 100) * Math.min(l / 100, 1 - l / 100);
+  const channel = n => {
+    const k = (n + h / 30) % 12;
+    const value = l / 100 - a * Math.max(-1, Math.min(k - 3, 9 - k, 1));
+    return Math.round(255 * value).toString(16).padStart(2, "0");
+  };
+  return ("#" + channel(0) + channel(8) + channel(4)).toUpperCase();
+}
+
+function colorFamily(hue) {
+  if (hue < 15 || hue >= 345) return "red";
+  if (hue < 45) return "orange";
+  if (hue < 70) return "yellow";
+  if (hue < 165) return "green";
+  if (hue < 200) return "turquoise";
+  if (hue < 255) return "blue";
+  if (hue < 290) return "purple";
+  return "pink";
+}
+
+const COLORS = Array.from({ length: 320 }, (_, i) => {
+  const hue = Math.round((i * 360) / 320);
+  const saturation = [55, 70, 85][Math.floor(i / 40) % 3];
+  const lightness = [32, 45, 58, 70][Math.floor(i / 20) % 4];
+  return { hex: hslToHex(hue, saturation, lightness), family: colorFamily(hue) };
+}).concat(["#000000", "#1C1C1C", "#555555", "#999999", "#CCCCCC", "#FFFFFF"].map(hex => ({ hex, family: "neutral" })));
+
+function favorites() {
+  try {
+    return JSON.parse(localStorage.getItem("cpm_favorites")) || [];
+  } catch {
+    return [];
+  }
+}
+
+function toggleFavorite(hex) {
+  const list = favorites();
+  const next = list.includes(hex) ? list.filter(item => item !== hex) : [...list, hex];
+  localStorage.setItem("cpm_favorites", JSON.stringify(next));
+  renderColors();
+}
+
+function pageColors() {
+  const families = ["all", "favorites", "red", "orange", "yellow", "green", "turquoise", "blue", "purple", "pink", "neutral"];
+  $("pageContent").innerHTML =
+    heading(t("Color"), t("Library"), t("Pick a color, copy its HEX code and star your favorites.")) +
+    `<div class="card picker">
+      <input type="color" id="customColor" value="#c9a45c" aria-label="${t("Pick a custom color")}">
+      <div>
+        <h3 id="customHex">#C9A45C</h3>
+        <span class="muted" id="customRgb">RGB 201, 164, 92</span>
+        <div class="actions"><button class="btn small primary" data-act="copyCustom">${t("Copy")}</button></div>
+      </div>
+    </div>
+    <div class="toolbar">
+      <input id="colorSearch" class="searchbox" placeholder="${t("Search HEX code or color name...")}">
+      <select id="colorFamily" class="searchbox">${families.map(f => `<option value="${f}">${t(f)}</option>`).join("")}</select>
+    </div>
+    <div class="color-grid" id="colorGrid"></div>`;
+  $("customColor").oninput = event => {
+    const hex = event.target.value.toUpperCase();
+    const rgb = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+    $("customHex").textContent = hex;
+    $("customRgb").textContent = "RGB " + rgb.join(", ");
+  };
+  $("colorSearch").oninput = renderColors;
+  $("colorFamily").onchange = renderColors;
+  renderColors();
+}
+
+function renderColors() {
+  const term = $("colorSearch").value.trim().toLocaleLowerCase(locale());
+  const family = $("colorFamily").value;
+  const saved = favorites();
+  const items = COLORS.filter(color => {
+    if (family === "favorites" && !saved.includes(color.hex)) return false;
+    if (family !== "all" && family !== "favorites" && color.family !== family) return false;
+    return !term || color.hex.toLowerCase().includes(term) || t(color.family).toLocaleLowerCase(locale()).includes(term);
+  });
+  $("colorGrid").innerHTML = items.length ? items.map(color => `
+    <div class="swatch">
+      <div class="swatch-color" style="background:${color.hex}"></div>
+      <div class="swatch-info">
+        <span>${color.hex}</span>
+        <span>
+          <button data-act="favorite" data-id="${color.hex}" aria-label="${t("Favorite")}">${saved.includes(color.hex) ? "★" : "☆"}</button>
+          <button data-act="copy" data-id="${color.hex}">${t("Copy")}</button>
+        </span>
+      </div>
+    </div>`).join("") : empty(t("No matching color."));
+}
+
+/* =========================================================
+   GARAJ
+   ========================================================= */
+let garageTab = "mine";
+let vehicleCache = {};
+
+function vehicleCard(car, buttons = "") {
+  const image = safeUrl(car.image_url);
+  const color = safeColor(car.color_hex);
+  return `<div class="item">
+    ${image ? `<img class="thumb" src="${esc(image)}" alt="${esc(car.title)}" loading="lazy" onerror="this.remove()">` : ""}
+    <div class="item-body">
+      <h3>${esc(car.title)}</h3>
+      ${car.description ? `<p>${esc(car.description)}</p>` : ""}
+      ${color ? `<p><span class="dot" style="background:${color}"></span>${esc(color)}</p>` : ""}
+      ${buttons ? `<div class="actions">${buttons}</div>` : ""}
+    </div>
+  </div>`;
+}
+
+function vehicleForm(car = {}, p = "") {
+  return field(t("Car name"), p + "carTitle", 'maxlength="60" placeholder="BMW M4"', car.title) +
+    field(t("Image link"), p + "carImage", 'type="url" placeholder="https://..."', car.image_url) +
+    field(t("Color HEX"), p + "carColor", 'maxlength="7" placeholder="#C9A45C"', car.color_hex) +
+    area(t("Description"), p + "carDesc", car.description);
+}
+
+function readVehicleForm(p = "") {
+  const title = $(p + "carTitle").value.trim();
+  const image = $(p + "carImage").value.trim();
+  const color = $(p + "carColor").value.trim();
+  if (!title) throw new Error(t("Car name is required."));
+  if (image && !safeUrl(image)) throw new Error(t("The image link must start with https://."));
+  if (color && !safeColor(color)) throw new Error(t("Color must look like #C9A45C."));
+  return {
+    title,
+    image_url: image || null,
+    color_hex: color.toUpperCase() || null,
+    description: $(p + "carDesc").value.trim()
+  };
+}
+
+function pageGarage() {
+  const mine = garageTab === "mine";
+  $("pageContent").innerHTML =
+    heading(t("Car"), t("Showroom"), t("List your cars and browse the community's.")) +
+    `<div class="tabs">
+      <button class="tab ${mine ? "active" : ""}" data-act="garageTab" data-id="mine">${t("My garage")}</button>
+      <button class="tab ${mine ? "" : "active"}" data-act="garageTab" data-id="all">${t("Community")}</button>
+    </div>
+    ${mine ? `<div class="card"><h3>${t("Add a new car")}</h3>${vehicleForm()}
+      <button class="btn primary" data-act="addVehicle">${t("Save car")}</button></div>` : ""}
+    <div class="list" id="garageList">${empty(t("Loading garage..."))}</div>`;
+  loadVehicles();
+}
+
+async function loadVehicles() {
+  const view = viewId;
+  const mine = garageTab === "mine";
+  let query = db.from("vehicles")
+    .select("id,owner_id,title,image_url,color_hex,description,created_at")
+    .order("created_at", { ascending: false })
+    .limit(50);
+  if (mine) query = query.eq("owner_id", currentUser.id);
+  const { data, error } = await query;
+  const owners = mine ? {} : await profilesById((data || []).map(v => v.owner_id));
+  if (view !== viewId) return;
+  if (error) return ($("garageList").innerHTML = empty(friendlyError(error)));
+  vehicleCache = Object.fromEntries(data.map(v => [v.id, v]));
+  $("garageList").innerHTML = data.length ? data.map(car => vehicleCard(car, car.owner_id === currentUser.id
+    ? `<button class="btn small" data-act="editVehicle" data-id="${esc(car.id)}">${t("Edit")}</button>
+       <button class="btn small danger" data-act="delVehicle" data-id="${esc(car.id)}">${t("Delete")}</button>`
+    : `<button class="btn small" data-act="player" data-id="${esc(car.owner_id)}">${esc(displayName(owners[car.owner_id]))}</button>`
+  )).join("") : empty(mine ? t("Your garage is empty.") : t("No cars shared yet."));
+}
+
+function addVehicle(button) {
+  run(button, async () => {
+    await must(db.from("vehicles").insert({ owner_id: currentUser.id, ...readVehicleForm() }));
+    notify(t("Car added."));
+    showPage("garage");
+  });
+}
+
+// Araç, klan ve etkinlik için ortak düzenleme penceresi
+function editModal(title, formHtml, table, id, ownerColumn, readForm) {
+  openModal(`<h3>${title}</h3>${formHtml}
+    <div class="actions">
+      <button class="btn primary" id="saveEdit">${t("Save")}</button>
+      <button class="btn" data-act="close">${t("Cancel")}</button>
+    </div>`);
+  $("saveEdit").onclick = event => run(event.target, async () => {
+    const rows = await must(db.from(table).update(readForm()).eq("id", id).eq(ownerColumn, currentUser.id).select("id"));
+    if (!rows?.length) throw new Error(t("Could not update (no database permission)."));
+    closeModal();
+    notify(t("Updated."));
+    showPage(currentPage);
+  });
+}
+
+/* =========================================================
+   KLANLAR
+   ========================================================= */
+let clanCache = [];
+let clanOwners = {};
+
+function clanForm(clan = {}, p = "") {
+  return field(t("Clan name"), p + "clanName", 'maxlength="50" placeholder="' + t("Clan name") + '"', clan.name) +
+    area(t("Description"), p + "clanDesc", clan.description);
+}
+
+function readClanForm(p = "") {
+  const name = $(p + "clanName").value.trim();
+  if (!name) throw new Error(t("Clan name is required."));
+  return { name, description: $(p + "clanDesc").value.trim() };
+}
+
+function pageClans() {
+  $("pageContent").innerHTML =
+    heading(t("Community"), t("Clan List"), t("Create your clan and introduce it to CPM GLOBAL players.")) +
+    `<div class="card"><h3>${t("Create clan")}</h3>${clanForm()}
+      <button class="btn primary" data-act="addClan">${t("Create clan")}</button></div>
+    <div class="toolbar"><input id="clanSearch" class="searchbox" placeholder="${t("Search clans...")}"></div>
+    <div class="list" id="clanList">${empty(t("Loading clans..."))}</div>`;
+  $("clanSearch").oninput = renderClans;
+  loadClans();
+}
+
+async function loadClans() {
+  const view = viewId;
+  const { data, error } = await db.from("clans")
+    .select("id,owner_id,name,description,created_at")
+    .order("created_at", { ascending: false })
+    .limit(100);
+  const owners = await profilesById((data || []).map(c => c.owner_id));
+  if (view !== viewId) return;
+  if (error) return ($("clanList").innerHTML = empty(friendlyError(error)));
+  clanCache = data;
+  clanOwners = owners;
+  renderClans();
+}
+
+function renderClans() {
+  const term = $("clanSearch").value.trim().toLocaleLowerCase(locale());
+  const items = clanCache.filter(c => c.name.toLocaleLowerCase(locale()).includes(term));
+  $("clanList").innerHTML = items.length ? items.map(clan => `
+    <div class="item">
+      <div class="avatar">${esc(clan.name.slice(0, 1).toUpperCase())}</div>
+      <div class="item-body">
+        <h3>${esc(clan.name)}</h3>
+        <p>${esc(clan.description || "")}</p>
+        <p>${t("Founder")}: ${esc(displayName(clanOwners[clan.owner_id]))}</p>
+        <div class="actions">
+          ${clan.owner_id === currentUser.id
+            ? `<button class="btn small" data-act="editClan" data-id="${esc(clan.id)}">${t("Edit")}</button>
+               <button class="btn small danger" data-act="delClan" data-id="${esc(clan.id)}">${t("Delete")}</button>`
+            : `<button class="btn small" data-act="chat" data-id="${esc(clan.owner_id)}">${t("Message founder")}</button>`}
+        </div>
+      </div>
+    </div>`).join("") : empty(t("No clans found."));
+}
+
+function addClan(button) {
+  run(button, async () => {
+    await must(db.from("clans").insert({ owner_id: currentUser.id, ...readClanForm() }));
+    notify(t("Clan created."));
+    showPage("clans");
+  });
+}
+
+/* =========================================================
+   ETKİNLİKLER
+   ========================================================= */
+let eventTab = "upcoming";
+let eventCache = {};
+
+// datetime-local alanı yerel saat ister
+function toLocalInput(value) {
+  if (!value) return "";
+  const date = new Date(value);
+  return new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+}
+
+function eventForm(item = {}, p = "") {
+  return field(t("Event name"), p + "eventTitle", 'maxlength="80" placeholder="' + t("Event name") + '"', item.title) +
+    field(t("Date and time"), p + "eventAt", 'type="datetime-local"', toLocalInput(item.event_at)) +
+    area(t("Description"), p + "eventDesc", item.description);
+}
+
+function readEventForm(p = "") {
+  const title = $(p + "eventTitle").value.trim();
+  const at = $(p + "eventAt").value;
+  if (!title || !at) throw new Error(t("Event name and date are required."));
+  return { title, event_at: new Date(at).toISOString(), description: $(p + "eventDesc").value.trim() };
+}
+
+function pageEvents() {
+  const upcoming = eventTab === "upcoming";
+  $("pageContent").innerHTML =
+    heading(t("Game"), t("Event List"), t("Create community meetups and in-game events.")) +
+    `<div class="card"><h3>${t("Create event")}</h3>${eventForm()}
+      <button class="btn primary" data-act="addEvent">${t("Publish event")}</button></div>
+    <div class="tabs">
+      <button class="tab ${upcoming ? "active" : ""}" data-act="eventTab" data-id="upcoming">${t("Upcoming")}</button>
+      <button class="tab ${upcoming ? "" : "active"}" data-act="eventTab" data-id="past">${t("Past")}</button>
+    </div>
+    <div class="list" id="eventList">${empty(t("Loading events..."))}</div>`;
+  loadEvents();
+}
+
+async function loadEvents() {
+  const view = viewId;
+  const upcoming = eventTab === "upcoming";
+  const now = new Date().toISOString();
+  let query = db.from("events").select("id,creator_id,title,event_at,description");
+  query = upcoming ? query.gte("event_at", now) : query.lt("event_at", now);
+  const { data, error } = await query.order("event_at", { ascending: upcoming }).limit(50);
+  const owners = await profilesById((data || []).map(e => e.creator_id));
+  if (view !== viewId) return;
+  if (error) return ($("eventList").innerHTML = empty(friendlyError(error)));
+  eventCache = Object.fromEntries(data.map(e => [e.id, e]));
+  $("eventList").innerHTML = data.length ? data.map(item => `
+    <div class="item">
+      <div class="item-body">
+        <h3>${esc(item.title)} <span class="tag">${fmtDateTime(item.event_at)}</span></h3>
+        <p>${esc(item.description || "")}</p>
+        <p>${t("Host")}: ${esc(displayName(owners[item.creator_id]))}</p>
+        ${item.creator_id === currentUser.id ? `<div class="actions">
+          <button class="btn small" data-act="editEvent" data-id="${esc(item.id)}">${t("Edit")}</button>
+          <button class="btn small danger" data-act="delEvent" data-id="${esc(item.id)}">${t("Delete")}</button>
+        </div>` : ""}
+      </div>
+    </div>`).join("") : empty(upcoming ? t("No upcoming events.") : t("No past events."));
+}
+
+function addEvent(button) {
+  run(button, async () => {
+    await must(db.from("events").insert({ creator_id: currentUser.id, ...readEventForm() }));
+    notify(t("Event created."));
+    eventTab = "upcoming";
+    showPage("events");
+  });
+}
+
+/* =========================================================
+   MESAJLAR
+   ========================================================= */
+function pageMessages() {
+  if (chatPartner) return renderChat();
+  $("pageContent").innerHTML =
+    heading(t("Private"), t("Messages"), t("Chat with players by their CPM GLOBAL username.")) +
+    `<div class="card"><h3>${t("New chat")}</h3>
+      ${field(t("Recipient username"), "recipientName", 'autocapitalize="none" placeholder="username"')}
+      <button class="btn primary" data-act="newChat">${t("Open chat")}</button>
+    </div>
+    <div class="list" id="chatList">${empty(t("Loading messages..."))}</div>`;
+  loadChats();
+}
+
+async function loadChats() {
+  const view = viewId;
+  const me = currentUser.id;
+  const { data, error } = await db.from("messages")
+    .select("id,sender_id,recipient_id,body,created_at")
+    .or(`sender_id.eq.${me},recipient_id.eq.${me}`)
+    .order("created_at", { ascending: false })
+    .limit(200);
+  const latest = new Map();
+  (data || []).forEach(message => {
+    const other = message.sender_id === me ? message.recipient_id : message.sender_id;
+    if (!latest.has(other)) latest.set(other, message);
+  });
+  const people = await profilesById([...latest.keys()]);
+  if (view !== viewId) return;
+  if (error) return ($("chatList").innerHTML = empty(friendlyError(error)));
+  $("chatList").innerHTML = latest.size ? [...latest].map(([id, message]) => `
+    <div class="item">
+      <div class="avatar">${initial(people[id])}</div>
+      <div class="item-body">
+        <h3>${esc(displayName(people[id]))} <span class="tag">${fmtDate(message.created_at)}</span></h3>
+        <p>${message.sender_id === me ? t("You") + ": " : ""}${esc(message.body.slice(0, 80))}</p>
+      </div>
+      <button class="btn small" data-act="chat" data-id="${esc(id)}">${t("Open")}</button>
+    </div>`).join("") : empty(t("No messages yet."));
+}
+
+function newChat(button) {
+  const username = $("recipientName").value.trim().toLowerCase();
+  if (!username) return notify(t("Enter a username."));
+  run(button, async () => {
+    const profile = await must(db.from("profiles").select("id").eq("username", username).maybeSingle());
+    if (!profile) throw new Error(t("User not found."));
+    openChat(profile.id);
+  });
+}
+
+function openChat(id) {
+  if (id === currentUser.id) return notify(t("You can't message yourself."));
+  closeModal();
+  chatPartner = id;
+  showPage("messages");
+}
+
+async function renderChat() {
+  const view = viewId;
+  const partner = chatPartner;
+  const people = await profilesById([partner]);
+  if (view !== viewId) return;
+  $("pageContent").innerHTML =
+    heading(t("Chat:"), esc(displayName(people[partner])), t("Messages refresh every 10 seconds.")) +
+    `<div class="toolbar"><button class="btn small" data-act="backChats">${t("\u2190 All chats")}</button></div>
+    <div class="card">
+      <div class="thread" id="thread">${empty(t("Loading..."))}</div>
+      ${area(t("Your message"), "messageBody", "", 1000)}
+      <button class="btn primary" data-act="sendMessage">${t("Send")}</button>
+    </div>`;
+  await loadThread();
+  if (view === viewId) chatTimer = setInterval(loadThread, 10000);
+}
+
+async function loadThread() {
+  const view = viewId;
+  const me = currentUser.id;
+  const other = chatPartner;
+  const { data, error } = await db.from("messages")
+    .select("id,sender_id,body,created_at")
+    .or(`and(sender_id.eq.${me},recipient_id.eq.${other}),and(sender_id.eq.${other},recipient_id.eq.${me})`)
+    .order("created_at", { ascending: false })
+    .limit(100);
+  if (view !== viewId || !$("thread")) return;
+  const thread = $("thread");
+  if (error) return (thread.innerHTML = empty(friendlyError(error)));
+  const signature = data.length + ":" + (data[0]?.id || "");
+  if (thread.dataset.signature === signature) return;
+  thread.dataset.signature = signature;
+  thread.innerHTML = data.length ? [...data].reverse().map(message => `
+    <div class="bubble ${message.sender_id === me ? "mine" : ""}">${esc(message.body)}<small>${fmtDateTime(message.created_at)}</small></div>`
+  ).join("") : empty(t("No messages yet. Send the first one."));
+  thread.scrollTop = thread.scrollHeight;
+}
+
+function sendMessage(button) {
+  const body = $("messageBody").value.trim();
+  if (!body) return notify(t("Write a message."));
+  run(button, async () => {
+    await must(db.from("messages").insert({ sender_id: currentUser.id, recipient_id: chatPartner, body }));
+    $("messageBody").value = "";
+    await loadThread();
+  });
+}
+
+/* =========================================================
+   PROFİL
+   ========================================================= */
+function pageProfile() {
+  const p = currentProfile;
+  $("pageContent").innerHTML =
+    heading(t("Player"), t("Profile"), t("Edit what the community sees.")) +
+    `<div class="card">
+      <div class="profile-head">
+        <div class="avatar big">${initial(p)}</div>
+        <div><h3>${esc(displayName(p))}</h3><span class="muted">@${esc(p.username)}</span></div>
+      </div>
+      ${field(t("Display name"), "profileDisplay", 'maxlength="40"', p.display_name)}
+      ${field(t("Country"), "profileCountry", 'maxlength="40" placeholder="Turkey"', p.country)}
+      ${area(t("About me"), "profileBio", p.bio, 300)}
+      <button class="btn primary" data-act="saveProfile">${t("Save profile")}</button>
+    </div>
+    <div class="card">
+      <h3>${t("Account settings")}</h3>
+      <p>${esc(currentUser.email)}</p>
+      <div class="actions">
+        <button class="btn" data-act="password">${t("Change password")}</button>
+        <button class="btn danger" data-act="logout">${t("Sign out")}</button>
+      </div>
+    </div>`;
+}
+
+function saveProfile(button) {
+  run(button, async () => {
+    const updates = {
+      id: currentUser.id,
+      username: currentProfile.username,
+      display_name: $("profileDisplay").value.trim(),
+      country: $("profileCountry").value.trim(),
+      bio: $("profileBio").value.trim(),
+      updated_at: new Date().toISOString()
+    };
+    currentProfile = await must(db.from("profiles").upsert(updates, { onConflict: "id" }).select().single());
+    notify(t("Profile updated."));
+    showPage("profile");
+  });
+}
+
+/* =========================================================
+   TIKLAMALAR
+   ========================================================= */
+const actions = {
+  lang: () => toggleLang(),
+  close: () => closeModal(),
+  logout: () => logout(),
+  password: () => passwordModal(),
+  post: (id, button) => createPost(button),
+  delPost: id => deleteRecord("posts", id, "user_id"),
+  player: id => openPlayer(id),
+  searchPlayers: () => searchPlayers(),
+  copy: id => copyText(id),
+  copyCustom: () => copyText($("customHex").textContent),
+  favorite: id => toggleFavorite(id),
+  garageTab: id => {
+    garageTab = id;
+    showPage("garage");
+  },
+  addVehicle: (id, button) => addVehicle(button),
+  delVehicle: id => deleteRecord("vehicles", id, "owner_id"),
+  editVehicle: id => editModal(t("Edit car"), vehicleForm(vehicleCache[id], "edit_"), "vehicles", id, "owner_id", () => readVehicleForm("edit_")),
+  addClan: (id, button) => addClan(button),
+  delClan: id => deleteRecord("clans", id, "owner_id"),
+  editClan: id => editModal(t("Edit clan"), clanForm(clanCache.find(c => String(c.id) === id), "edit_"), "clans", id, "owner_id", () => readClanForm("edit_")),
+  eventTab: id => {
+    eventTab = id;
+    showPage("events");
+  },
+  addEvent: (id, button) => addEvent(button),
+  delEvent: id => deleteRecord("events", id, "creator_id"),
+  editEvent: id => editModal(t("Edit event"), eventForm(eventCache[id], "edit_"), "events", id, "creator_id", () => readEventForm("edit_")),
+  newChat: (id, button) => newChat(button),
+  chat: id => openChat(id),
+  backChats: () => {
+    chatPartner = null;
+    showPage("messages");
+  },
+  sendMessage: (id, button) => sendMessage(button),
+  saveProfile: (id, button) => saveProfile(button)
+};
+
+document.addEventListener("click", event => {
+  const target = event.target.closest("[data-act]");
+  if (target) actions[target.dataset.act]?.(target.dataset.id, target);
+});
+
+document.querySelectorAll(".navbtn").forEach(button => {
+  button.addEventListener("click", () => {
+    chatPartner = null;
+    showPage(button.dataset.page);
+  });
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeModal();
+});
+
+/* =========================================================
+   BAŞLATMA
+   ========================================================= */
+// "Beni hatırla" kapalıysa oturum tarayıcı kapanınca silinir
+const authStorage = {
+  getItem: key => sessionStorage.getItem(key) ?? localStorage.getItem(key),
+  setItem: (key, value) => {
+    const keep = localStorage.getItem("cpm_remember") !== "0";
+    (keep ? localStorage : sessionStorage).setItem(key, value);
+    (keep ? sessionStorage : localStorage).removeItem(key);
+  },
+  removeItem: key => {
+    localStorage.removeItem(key);
+    sessionStorage.removeItem(key);
+  }
+};
+
+async function init() {
+  $("siteBg").innerHTML = document.querySelector(".auth-bg").innerHTML
+    ? `<svg class="auth-bg" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice">${document.querySelector(".auth-bg").innerHTML.replace(/id="a/g, 'id="s').replace(/url\(#a/g, "url(#s")}</svg>`
+    : "";
+  setAuth("login");
+  applyLang();
+  $("authForm").addEventListener("submit", submitAuth);
+  if (!window.supabase) {
+    notify(t("Could not load the connection library. Reload the page."));
+    return;
+  }
+  db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { storage: authStorage } });
+  let recovery = location.hash.includes("type=recovery");
+  db.auth.onAuthStateChange(event => {
+    if (event === "PASSWORD_RECOVERY") {
+      recovery = true;
+      setTimeout(passwordModal, 500);
+    }
+    if (event === "SIGNED_OUT" && currentUser) setTimeout(leaveApp);
+  });
+  const { data, error } = await db.auth.getSession();
+  if (error) console.error(error);
+  if (data?.session) {
+    await enterApp(data.session.user);
+    if (recovery) passwordModal();
+  }
+}
+
+init();
 </script>
 </body>
 </html>
